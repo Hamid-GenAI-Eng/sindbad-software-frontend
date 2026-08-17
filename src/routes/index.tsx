@@ -197,7 +197,7 @@ function TicketsPage() {
     <div className="min-h-screen bg-background font-sans text-foreground">
       <div className="flex min-h-screen">
         {/* Sidebar */}
-        <aside className="relative hidden w-[248px] shrink-0 flex-col bg-gradient-sidebar lg:flex">
+        <aside className="sticky top-0 hidden h-screen w-[248px] shrink-0 flex-col bg-gradient-sidebar lg:flex">
           <div className="px-6 pt-6">
             <img
               src={logo}
@@ -333,7 +333,7 @@ function TicketsPage() {
                             >
                               {label}
                             </span>
-                            <span className="mt-0.5 block text-2xl font-extrabold tracking-tight text-card-foreground">
+                            <span className="mt-0.5 block whitespace-nowrap text-[22px] font-extrabold tracking-tight text-card-foreground">
                               {value}
                             </span>
                           </span>
@@ -400,7 +400,7 @@ function TicketsPage() {
                   </div>
 
                   <div className="mt-4 overflow-x-auto rounded-xl border border-border">
-                    <table className="w-full min-w-[820px] border-collapse text-left">
+                    <table className="w-full min-w-[880px] border-collapse text-left">
                       <thead>
                         <tr className="bg-muted/60">
                           {[
@@ -415,7 +415,7 @@ function TicketsPage() {
                           ].map((h) => (
                             <th
                               key={h}
-                              className="px-4 py-3 text-[13px] font-semibold text-muted-foreground"
+                              className="whitespace-nowrap px-4 py-3 text-[13px] font-semibold text-muted-foreground"
                             >
                               {h}
                             </th>
@@ -429,7 +429,7 @@ function TicketsPage() {
                               {t.id}
                             </td>
                             <td className="px-4 py-4">
-                              <span className="block text-sm font-semibold text-card-foreground">
+                              <span className="block whitespace-nowrap text-sm font-semibold text-card-foreground">
                                 {t.name}
                               </span>
                               <span className="block text-xs text-muted-foreground">
@@ -443,7 +443,7 @@ function TicketsPage() {
                               </span>
                             </td>
                             <td className="px-4 py-4">
-                              <span className="block text-sm text-card-foreground">
+                              <span className="block whitespace-nowrap text-sm text-card-foreground">
                                 {t.date}
                               </span>
                               <span className="block text-xs text-muted-foreground">
