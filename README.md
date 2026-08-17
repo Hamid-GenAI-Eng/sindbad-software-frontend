@@ -1,16 +1,12 @@
-# Pixel Perfect Replica
+# Sindbad Daska Admin Portal
 
-you have to understand this page very deeply and completely. then build the Web page that will have exact same design as in the attached Image
+This project is a pixel-perfect React/Vite dashboard built to manage operations for the Sindbad Daska theme park.
 
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/fa4bc164-50d9-46fb-b4b4-ca2b55c4c0cc).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+## Features
+- **Responsive Tablet-First Design:** Fully functional layout with a collapsible sidebar and hamburger menu.
+- **5 Comprehensive Modules:** Dashboard, Tickets, Tokens, Bands, and Expenses.
+- **Dynamic Reports:** Clean, printable invoice/report modals for daily operations.
+- **Data Visualization:** Integrated Recharts for revenue, ticket usage, and expense analytics.
 
 ## Development
 
