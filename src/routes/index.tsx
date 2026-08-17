@@ -400,7 +400,7 @@ function TicketsPage() {
                   </div>
 
                   <div className="mt-4 overflow-x-auto rounded-xl border border-border">
-                    <table className="w-full min-w-[880px] border-collapse text-left">
+                    <table className="w-full min-w-[740px] border-collapse text-left">
                       <thead>
                         <tr className="bg-muted/60">
                           {[
@@ -415,7 +415,7 @@ function TicketsPage() {
                           ].map((h) => (
                             <th
                               key={h}
-                              className="whitespace-nowrap px-4 py-3 text-[13px] font-semibold text-muted-foreground"
+                              className="whitespace-nowrap px-3 py-3 text-[13px] font-semibold text-muted-foreground"
                             >
                               {h}
                             </th>
@@ -425,10 +425,10 @@ function TicketsPage() {
                       <tbody>
                         {tickets.map((t) => (
                           <tr key={t.id} className="border-t border-border">
-                            <td className="whitespace-nowrap px-4 py-4 text-sm font-semibold text-primary">
+                            <td className="whitespace-nowrap px-3 py-4 text-sm font-semibold text-primary">
                               {t.id}
                             </td>
-                            <td className="px-4 py-4">
+                            <td className="px-3 py-4">
                               <span className="block whitespace-nowrap text-sm font-semibold text-card-foreground">
                                 {t.name}
                               </span>
@@ -436,13 +436,13 @@ function TicketsPage() {
                                 {t.phone}
                               </span>
                             </td>
-                            <td className="px-4 py-4">
+                            <td className="px-3 py-4">
                               <span className="flex items-center gap-1.5 text-sm font-semibold text-card-foreground">
                                 <UserRound className="size-4 text-muted-foreground" />
                                 {t.count}
                               </span>
                             </td>
-                            <td className="px-4 py-4">
+                            <td className="px-3 py-4">
                               <span className="block whitespace-nowrap text-sm text-card-foreground">
                                 {t.date}
                               </span>
@@ -450,17 +450,17 @@ function TicketsPage() {
                                 {t.time}
                               </span>
                             </td>
-                            <td className="whitespace-nowrap px-4 py-4 text-sm font-semibold text-card-foreground">
+                            <td className="whitespace-nowrap px-3 py-4 text-sm font-semibold text-card-foreground">
                               {t.amount}
                             </td>
-                            <td className="px-4 py-4">
+                            <td className="px-3 py-4">
                               <span
-                                className={`inline-flex items-center rounded-lg border px-2.5 py-1 text-xs font-semibold ${paymentTone[t.payment]}`}
+                                className={`inline-flex items-center whitespace-nowrap rounded-lg border px-2.5 py-1 text-xs font-semibold ${paymentTone[t.payment]}`}
                               >
                                 {t.payment}
                               </span>
                             </td>
-                            <td className="px-4 py-4">
+                            <td className="px-3 py-4">
                               <span
                                 className={
                                   t.status === "Completed"
@@ -471,7 +471,7 @@ function TicketsPage() {
                                 {t.status}
                               </span>
                             </td>
-                            <td className="px-4 py-4">
+                            <td className="px-3 py-4">
                               <button
                                 aria-label={`Actions for ${t.id}`}
                                 className="flex size-9 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors hover:bg-accent hover:text-primary"
