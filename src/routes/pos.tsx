@@ -3,6 +3,7 @@ import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import { Ticket, Coins, Wallet, Landmark, Plus, Minus, Trash2, Check, Store, Percent } from "lucide-react";
 import { useState, useEffect } from "react";
 import customBeep from "@/assets/pos-beep.wav";
+import { ThermalReceipt, ReceiptData } from "@/components/ThermalReceipt";
 
 export const Route = createFileRoute("/pos")({
   component: PosPage,
@@ -37,6 +38,7 @@ function PosPage() {
   const [paymentMethod, setPaymentMethod] = useState<"Cash" | "Easypaisa" | "Bank">("Cash");
   const [discount, setDiscount] = useState<number>(0);
   const [isGenerated, setIsGenerated] = useState(false);
+  const [printData, setPrintData] = useState<ReceiptData | null>(null);
 
   // Load dynamic pricing from Settings
   useEffect(() => {
@@ -126,11 +128,30 @@ function PosPage() {
       });
 
       if (res.ok) {
+        const invoiceObj = await res.json();
         setIsGenerated(true);
+        
+        const dateObj = new Date(invoiceObj.timestamp || new Date());
+        setPrintData({
+          id: invoiceObj.invoiceId,
+          date: dateObj.toLocaleDateString('en-GB'),
+          time: dateObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          items: invoiceObj.items.map((i: any) => ({ name: i.name, qty: i.qty, price: i.price })),
+          subTotal: invoiceObj.subTotal,
+          discount: invoiceObj.discount,
+          grandTotal: invoiceObj.grandTotal,
+          paymentMethod: invoiceObj.paymentMethod
+        });
+
+        setTimeout(() => {
+          window.print();
+        }, 300);
+
         setTimeout(() => {
           setIsGenerated(false);
           setCart([]);
           setDiscount(0);
+          setPrintData(null);
         }, 2500);
       } else {
         const errorData = await res.json();
@@ -156,7 +177,8 @@ function PosPage() {
 
   return (
     <DashboardLayout>
-      <div className="flex h-[calc(100vh-2rem)] flex-col gap-6 px-4 py-4 md:px-6">
+      <ThermalReceipt data={printData} />
+      <div className="flex h-[calc(100vh-2rem)] flex-col gap-6 px-4 py-4 md:px-6 print:hidden">
         <header className="flex items-center gap-4 shrink-0">
           <div className="flex size-12 items-center justify-center rounded-xl bg-gradient-brand shadow-card">
             <Store className="size-6 text-white" />

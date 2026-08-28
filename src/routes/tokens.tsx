@@ -38,6 +38,7 @@ import {
 
 import heroPark from "@/assets/hero-park.jpg";
 import sidebarBumper from "@/assets/sidebar-bumper.jpg"; 
+import { ThermalReceipt, ReceiptData } from "@/components/ThermalReceipt";
 
 export const Route = createFileRoute("/tokens")({
   head: () => ({
@@ -184,6 +185,7 @@ function TokensPage() {
   const [formPaymentMethod, setFormPaymentMethod] = useState("Cash");
   const [tokenProducts, setTokenProducts] = useState<any[]>([]);
   const [selectedTokenId, setSelectedTokenId] = useState("");
+  const [printData, setPrintData] = useState<ReceiptData | null>(null);
 
   const filteredData = useMemo(() => {
     return data.filter(t => {
@@ -311,12 +313,37 @@ function TokensPage() {
         })
       });
       if (res.ok) {
+        const tokenObj = await res.json();
+        
+        // Find the product name and price for the receipt
+        const product = tokenProducts.find(p => p._id === selectedTokenId);
+        
+        const dateObj = new Date(tokenObj.timestamp || new Date());
+        setPrintData({
+          id: tokenObj.tokenId,
+          date: dateObj.toLocaleDateString('en-GB'),
+          time: dateObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          items: [{ name: product?.name || 'Token Pack', qty: formQty, price: product?.price || 0 }],
+          subTotal: tokenObj.amount,
+          discount: 0,
+          grandTotal: tokenObj.amount,
+          paymentMethod: formPaymentMethod
+        });
+
+        setTimeout(() => {
+          window.print();
+        }, 300);
+
         await fetchTokens();
         setIsModalOpen(false);
         setFormName("");
         setFormPhone("");
         setFormQty(5);
         setFormPaymentMethod("Cash");
+        
+        setTimeout(() => {
+          setPrintData(null);
+        }, 2000);
       }
     } catch (err) {
       console.error(err);
@@ -375,6 +402,8 @@ function TokensPage() {
 
   return (
     <DashboardLayout>
+      <ThermalReceipt data={printData} />
+      <div className="flex flex-col gap-8 px-4 py-6 md:px-8 print:hidden">
       {/* Hero */}
       <header className="relative">
         <img

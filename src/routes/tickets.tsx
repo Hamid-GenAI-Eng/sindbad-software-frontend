@@ -35,6 +35,7 @@ import { useState, useMemo, useEffect } from "react";
 
 import logo from "@/assets/sindbad-logo.png";
 import heroPark from "@/assets/hero-park.jpg";
+import { ThermalReceipt, ReceiptData } from "@/components/ThermalReceipt";
 import sidebarBumper from "@/assets/sidebar-bumper.jpg";
 import promoFun from "@/assets/promo-fun.jpg";
 import avatarAdmin from "@/assets/avatar-admin.png";
@@ -169,6 +170,7 @@ function TicketsPage() {
   const [formPaymentMethod, setFormPaymentMethod] = useState("Cash");
   const [ticketProducts, setTicketProducts] = useState<any[]>([]);
   const [selectedTicketId, setSelectedTicketId] = useState("");
+  const [printData, setPrintData] = useState<ReceiptData | null>(null);
 
   const filteredData = useMemo(() => {
     return data.filter(t => {
@@ -297,11 +299,36 @@ function TicketsPage() {
         })
       });
       if (res.ok) {
+        const ticketObj = await res.json();
+        
+        // Find the product name and price for the receipt
+        const product = ticketProducts.find(p => p._id === selectedTicketId);
+        
+        const dateObj = new Date(ticketObj.timestamp || new Date());
+        setPrintData({
+          id: ticketObj.ticketId,
+          date: dateObj.toLocaleDateString('en-GB'),
+          time: dateObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          items: [{ name: product?.name || 'Entry Ticket', qty: formQty, price: product?.price || 0 }],
+          subTotal: ticketObj.amount,
+          discount: 0,
+          grandTotal: ticketObj.amount,
+          paymentMethod: formPaymentMethod
+        });
+
+        setTimeout(() => {
+          window.print();
+        }, 300);
+
         await fetchTickets();
         setIsModalOpen(false);
         setFormName("");
         setFormPhone("");
         setFormQty(2);
+        
+        setTimeout(() => {
+          setPrintData(null);
+        }, 2000);
       }
     } catch (err) {
       console.error(err);
@@ -349,6 +376,8 @@ function TicketsPage() {
 
   return (
     <DashboardLayout>
+      <ThermalReceipt data={printData} />
+      <div className="flex flex-col gap-8 px-4 py-6 md:px-8 print:hidden">
             {/* Hero */}
             <header className="relative">
               <img
