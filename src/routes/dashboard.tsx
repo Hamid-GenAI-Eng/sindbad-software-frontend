@@ -118,7 +118,7 @@ function DashboardPage() {
     const fetchDashboardStats = async () => {
       try {
         const token = localStorage.getItem("sindbad-token");
-        const res = await fetch("http://localhost:5000/api/dashboard/stats", {
+        const res = await fetch(`${import.meta.env.VITE_API_URL}/dashboard/stats`, {
           headers: {
             Authorization: `Bearer ${token}`
           }

@@ -46,7 +46,7 @@ function PosPage() {
   const fetchProducts = async () => {
     try {
       const token = localStorage.getItem("sindbad-token");
-      const res = await fetch("http://localhost:5000/api/products", {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/products`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.ok) {
@@ -116,7 +116,7 @@ function PosPage() {
 
     try {
       const token = localStorage.getItem("sindbad-token");
-      const res = await fetch("http://localhost:5000/api/invoices", {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/invoices`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

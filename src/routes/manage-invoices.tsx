@@ -40,7 +40,7 @@ function ManageInvoicesPage() {
     const fetchInvoices = async () => {
       try {
         const token = localStorage.getItem("sindbad-token");
-        const res = await fetch("http://localhost:5000/api/invoices", {
+        const res = await fetch(`${import.meta.env.VITE_API_URL}/invoices`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         if (res.ok) {

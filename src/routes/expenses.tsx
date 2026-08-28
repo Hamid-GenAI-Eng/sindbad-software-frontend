@@ -148,7 +148,7 @@ function ExpensesPage() {
   const fetchExpenses = async () => {
     try {
       const token = localStorage.getItem("sindbad-token");
-      const res = await fetch("http://localhost:5000/api/expenses", {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/expenses`, {
         headers: {
           Authorization: `Bearer ${token}`
         }
@@ -275,7 +275,7 @@ function ExpensesPage() {
     
     try {
       const token = localStorage.getItem("sindbad-token");
-      const res = await fetch("http://localhost:5000/api/expenses", {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/expenses`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -311,7 +311,7 @@ function ExpensesPage() {
     
     try {
       const token = localStorage.getItem("sindbad-token");
-      const res = await fetch(`http://localhost:5000/api/expenses/${id}`, {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/expenses/${id}`, {
         method: "DELETE",
         headers: {
           Authorization: `Bearer ${token}`
