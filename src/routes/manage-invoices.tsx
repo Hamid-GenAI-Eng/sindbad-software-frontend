@@ -45,9 +45,12 @@ function ManageInvoicesPage() {
         });
         if (res.ok) {
           const json = await res.json();
-          const mapped = json.invoices.map((inv: any) => ({
+          const mapped = (json.invoices || []).map((inv: any) => ({
             ...inv,
-            id: inv.invoiceId,
+            id: inv.invoiceId || "Unknown",
+            items: inv.items || [],
+            grandTotal: inv.grandTotal || 0,
+            paymentMethod: inv.paymentMethod || "Unknown",
           }));
           setInvoices(mapped);
         }
@@ -61,7 +64,7 @@ function ManageInvoicesPage() {
   // Filter and group invoices
   const groupedInvoices = useMemo(() => {
     let filtered = invoices.filter(inv => {
-      const matchesSearch = inv.id.toLowerCase().includes(searchQuery.toLowerCase());
+      const matchesSearch = (inv.id || "").toLowerCase().includes(searchQuery.toLowerCase());
       const matchesMethod = filterMethod === "All" || inv.paymentMethod === filterMethod;
       return matchesSearch && matchesMethod;
     });
@@ -69,7 +72,7 @@ function ManageInvoicesPage() {
     const groups: Record<string, Invoice[]> = {};
     filtered.forEach(inv => {
       // Create a nice date string (e.g., "17 Aug 2026")
-      const date = new Date(inv.timestamp);
+      const date = new Date(inv.timestamp || Date.now());
       const dateStr = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
       
       // Determine if it's "Today", "Yesterday", or the date
@@ -187,10 +190,10 @@ function ManageInvoicesPage() {
                             </td>
                             <td className="px-4 py-3">
                               <span className="font-semibold text-card-foreground">
-                                {inv.items.reduce((sum, item) => sum + item.qty, 0)} items
+                                {(inv.items || []).reduce((sum: number, item: any) => sum + (item.qty || 0), 0)} items
                               </span>
                               <span className="text-xs text-muted-foreground ml-2">
-                                (Discount: Rs. {inv.discount})
+                                (Discount: Rs. {inv.discount || 0})
                               </span>
                             </td>
                             <td className="px-4 py-3">
