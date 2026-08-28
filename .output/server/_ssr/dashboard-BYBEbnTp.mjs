@@ -1,11 +1,11 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { t as sindbad_logo_default } from "./sindbad-logo-C0FWGIDK.mjs";
 import { n as require_jsx_runtime, r as require_react } from "../_libs/react+tanstack__react-query.mjs";
-import { A as FileText, E as Landmark, F as CircleCheck, H as Calendar, U as CalendarDays, V as ChartLine, W as Bell, a as TrendingUp, j as FileDown, k as Funnel, l as Ticket, o as TrendingDown, r as Users, t as X, v as Printer, z as ChevronDown } from "../_libs/lucide-react.mjs";
-import { t as DashboardLayout } from "./DashboardLayout-jKOAIeaw.mjs";
+import { A as Funnel, B as ChevronDown, D as Landmark, G as Bell, H as ChartLine, I as CircleCheck, M as FileDown, U as Calendar, W as CalendarDays, a as TrendingUp, j as FileText, l as Ticket, o as TrendingDown, r as Users, t as X, y as Printer } from "../_libs/lucide-react.mjs";
+import { t as DashboardLayout } from "./DashboardLayout-voSEHVxs.mjs";
 import { t as hero_park_default } from "./hero-park-Chy-GJ9K.mjs";
 import { a as YAxis, h as Legend, l as CartesianGrid, m as Tooltip, o as XAxis, p as ResponsiveContainer, s as Area, t as AreaChart } from "../_libs/recharts+[...].mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/dashboard-Cp2nBCQV.js
+//#region node_modules/.nitro/vite/services/ssr/assets/dashboard-BYBEbnTp.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var toneStyles = {
@@ -34,135 +34,13 @@ var toneStyles = {
 		delta: "text-warning"
 	}
 };
-var stats = [
-	{
-		label: "Total Revenue",
-		value: "Rs. 428,500",
-		delta: "+15% vs yesterday",
-		icon: Landmark,
-		tone: "violet",
-		trend: "up"
-	},
-	{
-		label: "Total Visitors",
-		value: "2,450",
-		delta: "+5% vs yesterday",
-		icon: Users,
-		tone: "green",
-		trend: "up"
-	},
-	{
-		label: "Tickets Sold",
-		value: "845",
-		delta: "-2% vs yesterday",
-		icon: Ticket,
-		tone: "orange",
-		trend: "down"
-	},
-	{
-		label: "Net Profit",
-		value: "Rs. 320,100",
-		delta: "+12% vs yesterday",
-		icon: TrendingUp,
-		tone: "blue",
-		trend: "up"
-	}
-];
 var moduleColors = {
 	Tickets: "text-warning border-warning/30 bg-warning-soft/80",
 	Bands: "text-primary border-primary/25 bg-violet-soft",
 	Tokens: "text-info border-info/30 bg-info-soft/70",
-	Expenses: "text-pink-600 border-pink-200 bg-pink-50"
+	Expenses: "text-pink-600 border-pink-200 bg-pink-50",
+	POS: "text-primary border-primary/25 bg-primary/10"
 };
-var recentActivityData = [
-	{
-		id: "TRX-250817-001",
-		description: "Family Package Ticket (x4)",
-		module: "Tickets",
-		amount: "+ Rs. 1,600",
-		date: "17 Aug 2026",
-		time: "12:45 PM",
-		status: "Completed",
-		type: "income"
-	},
-	{
-		id: "TRX-250817-002",
-		description: "Premium Band (x2)",
-		module: "Bands",
-		amount: "+ Rs. 800",
-		date: "17 Aug 2026",
-		time: "12:30 PM",
-		status: "Completed",
-		type: "income"
-	},
-	{
-		id: "TRX-250817-003",
-		description: "Ride Maintenance (Spin Zone)",
-		module: "Expenses",
-		amount: "- Rs. 4,500",
-		date: "17 Aug 2026",
-		time: "11:15 AM",
-		status: "Paid",
-		type: "expense"
-	},
-	{
-		id: "TRX-250817-004",
-		description: "Token Top-up (x20)",
-		module: "Tokens",
-		amount: "+ Rs. 400",
-		date: "17 Aug 2026",
-		time: "10:50 AM",
-		status: "Completed",
-		type: "income"
-	},
-	{
-		id: "TRX-250817-005",
-		description: "Electricity Bill (Partial)",
-		module: "Expenses",
-		amount: "- Rs. 15,000",
-		date: "17 Aug 2026",
-		time: "09:00 AM",
-		status: "Paid",
-		type: "expense"
-	}
-];
-var revenueVsExpensesData = [
-	{
-		name: "11 Aug",
-		revenue: 200,
-		expenses: 50
-	},
-	{
-		name: "12 Aug",
-		revenue: 250,
-		expenses: 60
-	},
-	{
-		name: "13 Aug",
-		revenue: 180,
-		expenses: 40
-	},
-	{
-		name: "14 Aug",
-		revenue: 300,
-		expenses: 80
-	},
-	{
-		name: "15 Aug",
-		revenue: 320,
-		expenses: 90
-	},
-	{
-		name: "16 Aug",
-		revenue: 410,
-		expenses: 110
-	},
-	{
-		name: "17 Aug",
-		revenue: 428,
-		expenses: 108
-	}
-];
 function formatYAxis(value) {
 	if (value === 0) return "0";
 	return `${value}K`;
@@ -170,6 +48,71 @@ function formatYAxis(value) {
 function DashboardPage() {
 	const [reportGenerated, setReportGenerated] = (0, import_react.useState)(false);
 	const [showReportModal, setShowReportModal] = (0, import_react.useState)(false);
+	const [apiStats, setApiStats] = (0, import_react.useState)({
+		totalRevenue: 0,
+		totalVisitors: 0,
+		ticketsSold: 0,
+		netProfit: 0
+	});
+	const [recentActivityData, setRecentActivityData] = (0, import_react.useState)([]);
+	const [revenueVsExpensesData, setRevenueVsExpensesData] = (0, import_react.useState)([]);
+	const [moduleSales, setModuleSales] = (0, import_react.useState)([]);
+	(0, import_react.useEffect)(() => {
+		const fetchDashboardStats = async () => {
+			try {
+				const token = localStorage.getItem("sindbad-token");
+				const json = await (await fetch(`http://localhost:5000/api/dashboard/stats`, { headers: { Authorization: `Bearer ${token}` } })).json();
+				if (json.success) {
+					setApiStats({
+						totalRevenue: json.data.totalRevenue,
+						totalVisitors: json.data.totalVisitors,
+						ticketsSold: json.data.ticketsSold,
+						netProfit: json.data.netProfit
+					});
+					setRecentActivityData(json.data.recentActivity);
+					setRevenueVsExpensesData(json.data.revenueVsExpensesData);
+					setModuleSales(json.data.moduleSales);
+				}
+			} catch (err) {
+				console.error("Failed to fetch dashboard stats", err);
+			}
+		};
+		fetchDashboardStats();
+	}, []);
+	const stats = [
+		{
+			label: "Total Revenue",
+			value: `Rs. ${apiStats.totalRevenue.toLocaleString()}`,
+			delta: "",
+			icon: Landmark,
+			tone: "violet",
+			trend: "up"
+		},
+		{
+			label: "Total Visitors",
+			value: apiStats.totalVisitors.toLocaleString(),
+			delta: "",
+			icon: Users,
+			tone: "green",
+			trend: "up"
+		},
+		{
+			label: "Tickets Sold",
+			value: apiStats.ticketsSold.toLocaleString(),
+			delta: "",
+			icon: Ticket,
+			tone: "orange",
+			trend: "up"
+		},
+		{
+			label: apiStats.netProfit < 0 ? "Net Loss" : "Net Profit",
+			value: `Rs. ${Math.abs(apiStats.netProfit).toLocaleString()}`,
+			delta: "",
+			icon: apiStats.netProfit < 0 ? TrendingDown : TrendingUp,
+			tone: apiStats.netProfit < 0 ? "orange" : "blue",
+			trend: apiStats.netProfit < 0 ? "down" : "up"
+		}
+	];
 	const handleGenerateReport = (e) => {
 		e.preventDefault();
 		setShowReportModal(true);

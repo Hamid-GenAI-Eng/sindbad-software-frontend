@@ -1,8 +1,9 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { n as require_jsx_runtime, r as require_react } from "../_libs/react+tanstack__react-query.mjs";
-import { B as Check, E as Landmark, N as Coins, b as Percent, c as Trash2, d as Store, l as Ticket, n as Wallet, x as Minus, y as Plus } from "../_libs/lucide-react.mjs";
-import { t as DashboardLayout } from "./DashboardLayout-jKOAIeaw.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/pos-BUNipDLq.js
+import { D as Landmark, P as Coins, S as Minus, V as Check, b as Plus, c as Trash2, d as Store, l as Ticket, n as Wallet, x as Percent } from "../_libs/lucide-react.mjs";
+import { t as DashboardLayout } from "./DashboardLayout-voSEHVxs.mjs";
+import { t as ThermalReceipt } from "./ThermalReceipt-mggOtGW0.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/pos-D44ADgmR.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var pos_beep_default = "/assets/pos-beep-CaV-tMIk.wav";
@@ -56,28 +57,27 @@ function PosPage() {
 	const [paymentMethod, setPaymentMethod] = (0, import_react.useState)("Cash");
 	const [discount, setDiscount] = (0, import_react.useState)(0);
 	const [isGenerated, setIsGenerated] = (0, import_react.useState)(false);
+	const [printData, setPrintData] = (0, import_react.useState)(null);
 	(0, import_react.useEffect)(() => {
-		const saved = localStorage.getItem("sindbad-products");
-		if (saved) try {
-			const parsed = JSON.parse(saved);
-			const newProducts = [];
-			if (parsed.tickets) parsed.tickets.forEach((p) => newProducts.push({
-				...p,
-				category: "Ticket"
-			}));
-			if (parsed.tokens) parsed.tokens.forEach((p) => newProducts.push({
-				...p,
-				category: "Token"
-			}));
-			if (parsed.bands) parsed.bands.forEach((p) => newProducts.push({
-				...p,
-				category: "Band"
-			}));
-			if (newProducts.length > 0) setProducts(newProducts);
-		} catch (e) {
-			console.error("Failed to parse products from local storage");
-		}
+		fetchProducts();
 	}, []);
+	const fetchProducts = async () => {
+		try {
+			const token = localStorage.getItem("sindbad-token");
+			const res = await fetch(`http://localhost:5000/api/products`, { headers: { Authorization: `Bearer ${token}` } });
+			if (res.ok) {
+				const mapped = (await res.json()).map((p) => ({
+					id: p._id,
+					name: p.name,
+					price: p.price,
+					category: p.category
+				}));
+				if (mapped.length > 0) setProducts(mapped);
+			}
+		} catch (err) {
+			console.error("Failed to load products from API", err);
+		}
+	};
 	const playPosBeep = () => {
 		try {
 			new Audio(pos_beep_default).play().catch((e) => console.log("Audio play failed:", e));
@@ -112,30 +112,66 @@ function PosPage() {
 	const removeFromCart = (id) => {
 		setCart((prev) => prev.filter((item) => item.id !== id));
 	};
-	const handleCheckout = () => {
+	const handleCheckout = async () => {
 		if (cart.length === 0) return;
 		playPosBeep();
-		const invoice = {
-			id: `INV-${Date.now().toString().slice(-6)}`,
-			timestamp: (/* @__PURE__ */ new Date()).toISOString(),
-			items: cart,
-			subTotal,
-			discount,
-			grandTotal,
-			paymentMethod
-		};
+		const items = cart.map((item) => ({
+			productId: item.id,
+			qty: item.qty
+		}));
 		try {
-			const existing = JSON.parse(localStorage.getItem("sindbad-invoices") || "[]");
-			localStorage.setItem("sindbad-invoices", JSON.stringify([invoice, ...existing]));
+			const token = localStorage.getItem("sindbad-token");
+			const res = await fetch(`http://localhost:5000/api/invoices`, {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json",
+					Authorization: `Bearer ${token}`
+				},
+				body: JSON.stringify({
+					items,
+					discount,
+					paymentMethod
+				})
+			});
+			if (res.ok) {
+				const invoiceObj = await res.json();
+				setIsGenerated(true);
+				const dateObj = new Date(invoiceObj.timestamp || /* @__PURE__ */ new Date());
+				setPrintData({
+					id: invoiceObj.invoiceId,
+					date: dateObj.toLocaleDateString("en-GB"),
+					time: dateObj.toLocaleTimeString([], {
+						hour: "2-digit",
+						minute: "2-digit"
+					}),
+					items: invoiceObj.items.map((i) => ({
+						name: i.name,
+						qty: i.qty,
+						price: i.price
+					})),
+					subTotal: invoiceObj.subTotal,
+					discount: invoiceObj.discount,
+					grandTotal: invoiceObj.grandTotal,
+					paymentMethod: invoiceObj.paymentMethod
+				});
+				setTimeout(() => {
+					window.print();
+				}, 300);
+				setTimeout(() => {
+					setIsGenerated(false);
+					setCart([]);
+					setDiscount(0);
+					setPrintData(null);
+				}, 2500);
+			} else {
+				const errorData = await res.json();
+				console.error("Checkout failed:", errorData.message);
+				alert(`Checkout failed: ${errorData.message}`);
+			}
 		} catch (e) {
-			console.error("Failed to save invoice");
+			console.error("Network error during checkout", e);
+			alert("Network error. Please try again.");
 		}
-		setIsGenerated(true);
-		setTimeout(() => {
-			setIsGenerated(false);
-			setCart([]);
-			setDiscount(0);
-		}, 2500);
 	};
 	const subTotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
 	const grandTotal = Math.max(0, subTotal - discount);
@@ -161,8 +197,8 @@ function PosPage() {
 			};
 		}
 	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DashboardLayout, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "flex h-[calc(100vh-2rem)] flex-col gap-6 px-4 py-4 md:px-6",
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DashboardLayout, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ThermalReceipt, { data: printData }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "flex h-[calc(100vh-2rem)] flex-col gap-6 px-4 py-4 md:px-6 print:hidden",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
 			className: "flex items-center gap-4 shrink-0",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -417,7 +453,7 @@ function PosPage() {
 				]
 			})]
 		})]
-	}) });
+	})] });
 }
 //#endregion
 export { PosPage as component };

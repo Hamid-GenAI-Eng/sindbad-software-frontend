@@ -670,6 +670,30 @@ var Receipt = createLucideIcon("receipt", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var RefreshCw = createLucideIcon("refresh-cw", [
+	["path", {
+		d: "M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8",
+		key: "v9h5vc"
+	}],
+	["path", {
+		d: "M21 3v5h-5",
+		key: "1q7to0"
+	}],
+	["path", {
+		d: "M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16",
+		key: "3uifl3"
+	}],
+	["path", {
+		d: "M8 16H3v5",
+		key: "1cv678"
+	}]
+]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Save = createLucideIcon("save", [
 	["path", {
 		d: "M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z",
@@ -936,4 +960,4 @@ var X = createLucideIcon("x", [["path", {
 	key: "d8bk6v"
 }]]);
 //#endregion
-export { FileText as A, Check as B, Mail as C, Info as D, Landmark as E, CircleCheck as F, Banknote as G, Calendar as H, CircleCheckBig as I, ChevronRight as L, EllipsisVertical as M, Coins as N, Gauge as O, Clock as P, ChevronLeft as R, Menu as S, LoaderCircle as T, CalendarDays as U, ChartLine as V, Bell as W, Receipt as _, TrendingUp as a, Percent as b, Trash2 as c, Store as d, SquarePen as f, Save as g, Search as h, UserRound as i, FileDown as j, Funnel as k, Ticket as l, Settings as m, Wallet as n, TrendingDown as o, Sparkle as p, Users as r, Trash as s, X as t, TicketCheck as u, Printer as v, Lock as w, Minus as x, Plus as y, ChevronDown as z };
+export { Funnel as A, ChevronDown as B, Menu as C, Landmark as D, LoaderCircle as E, Clock as F, Bell as G, ChartLine as H, CircleCheck as I, Banknote as K, CircleCheckBig as L, FileDown as M, EllipsisVertical as N, Info as O, Coins as P, ChevronRight as R, Minus as S, Lock as T, Calendar as U, Check as V, CalendarDays as W, RefreshCw as _, TrendingUp as a, Plus as b, Trash2 as c, Store as d, SquarePen as f, Save as g, Search as h, UserRound as i, FileText as j, Gauge as k, Ticket as l, Settings as m, Wallet as n, TrendingDown as o, Sparkle as p, Users as r, Trash as s, X as t, TicketCheck as u, Receipt as v, Mail as w, Percent as x, Printer as y, ChevronLeft as z };

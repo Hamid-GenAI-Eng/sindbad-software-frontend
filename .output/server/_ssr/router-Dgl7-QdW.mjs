@@ -2,11 +2,11 @@ import { i as __toESM, r as __exportAll } from "../_runtime.mjs";
 import { n as require_jsx_runtime, r as require_react, t as QueryClientProvider } from "../_libs/react+tanstack__react-query.mjs";
 import { c as HeadContent, d as createRouter, f as Outlet, g as Link, h as createRootRouteWithContext, m as createFileRoute, p as lazyRouteComponent, s as Scripts, v as useRouter } from "../_libs/@tanstack/react-router+[...].mjs";
 import { t as QueryClient } from "../_libs/tanstack__query-core.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-Dmrb53bE.js
-var router_Dmrb53bE_exports = /* @__PURE__ */ __exportAll({ getRouter: () => getRouter });
+//#region node_modules/.nitro/vite/services/ssr/assets/router-Dgl7-QdW.js
+var router_Dgl7_QdW_exports = /* @__PURE__ */ __exportAll({ getRouter: () => getRouter });
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
-var styles_default = "/assets/styles--KQYoSDA.css";
+var styles_default = "/assets/styles-B9oVq_Yq.css";
 function reportLovableError(error, context = {}) {
 	if (typeof window === "undefined") return;
 	window.__lovableEvents?.captureException?.(error, {
@@ -167,7 +167,7 @@ var Route$8 = createFileRoute("/")({
 	}] }),
 	component: lazyRouteComponent($$splitComponentImporter$8, "component")
 });
-var $$splitComponentImporter$7 = () => import("./bands-BlBLUSRW.mjs");
+var $$splitComponentImporter$7 = () => import("./bands-CgJMGxKa.mjs");
 var Route$7 = createFileRoute("/bands")({
 	head: () => ({ meta: [{ title: "Bands — Sindbad Daska" }, {
 		name: "description",
@@ -175,7 +175,7 @@ var Route$7 = createFileRoute("/bands")({
 	}] }),
 	component: lazyRouteComponent($$splitComponentImporter$7, "component")
 });
-var $$splitComponentImporter$6 = () => import("./dashboard-Cp2nBCQV.mjs");
+var $$splitComponentImporter$6 = () => import("./dashboard-BYBEbnTp.mjs");
 var Route$6 = createFileRoute("/dashboard")({
 	head: () => ({ meta: [{ title: "Dashboard — Sindbad Daska" }, {
 		name: "description",
@@ -183,7 +183,7 @@ var Route$6 = createFileRoute("/dashboard")({
 	}] }),
 	component: lazyRouteComponent($$splitComponentImporter$6, "component")
 });
-var $$splitComponentImporter$5 = () => import("./expenses-Dpregxyx.mjs");
+var $$splitComponentImporter$5 = () => import("./expenses-CiZwgppG.mjs");
 var Route$5 = createFileRoute("/expenses")({
 	head: () => ({ meta: [{ title: "Expenses — Sindbad Daska" }, {
 		name: "description",
@@ -191,7 +191,7 @@ var Route$5 = createFileRoute("/expenses")({
 	}] }),
 	component: lazyRouteComponent($$splitComponentImporter$5, "component")
 });
-var $$splitComponentImporter$4 = () => import("./manage-invoices-CZtiiELV.mjs");
+var $$splitComponentImporter$4 = () => import("./manage-invoices-dfuEvn00.mjs");
 var Route$4 = createFileRoute("/manage-invoices")({
 	head: () => ({ meta: [{ title: "Manage Invoices — Sindbad Daska" }, {
 		name: "description",
@@ -199,11 +199,11 @@ var Route$4 = createFileRoute("/manage-invoices")({
 	}] }),
 	component: lazyRouteComponent($$splitComponentImporter$4, "component")
 });
-var $$splitComponentImporter$3 = () => import("./pos-BUNipDLq.mjs");
+var $$splitComponentImporter$3 = () => import("./pos-D44ADgmR.mjs");
 var Route$3 = createFileRoute("/pos")({ component: lazyRouteComponent($$splitComponentImporter$3, "component") });
-var $$splitComponentImporter$2 = () => import("./settings-DPQugtbM.mjs");
+var $$splitComponentImporter$2 = () => import("./settings-Nrp4J6T6.mjs");
 var Route$2 = createFileRoute("/settings")({ component: lazyRouteComponent($$splitComponentImporter$2, "component") });
-var $$splitComponentImporter$1 = () => import("./tickets-CqPkCEbI.mjs");
+var $$splitComponentImporter$1 = () => import("./tickets-DiCGkD76.mjs");
 var Route$1 = createFileRoute("/tickets")({
 	head: () => ({ meta: [
 		{ title: "Tickets — Sindbad Daska Entry Gate Pass Management" },
@@ -222,7 +222,7 @@ var Route$1 = createFileRoute("/tickets")({
 	] }),
 	component: lazyRouteComponent($$splitComponentImporter$1, "component")
 });
-var $$splitComponentImporter = () => import("./tokens-Y2f1x8eX.mjs");
+var $$splitComponentImporter = () => import("./tokens-CkjtIkEM.mjs");
 var Route = createFileRoute("/tokens")({
 	head: () => ({ meta: [{ title: "Tokens — Sindbad Daska" }, {
 		name: "description",
@@ -288,4 +288,4 @@ var getRouter = () => {
 	});
 };
 //#endregion
-export { getRouter, router_Dmrb53bE_exports as t };
+export { getRouter, router_Dgl7_QdW_exports as t };

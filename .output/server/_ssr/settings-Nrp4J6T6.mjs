@@ -1,8 +1,8 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { n as require_jsx_runtime, r as require_react } from "../_libs/react+tanstack__react-query.mjs";
-import { B as Check, N as Coins, c as Trash2, g as Save, l as Ticket, m as Settings, n as Wallet, y as Plus } from "../_libs/lucide-react.mjs";
-import { t as DashboardLayout } from "./DashboardLayout-jKOAIeaw.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/settings-DPQugtbM.js
+import { P as Coins, V as Check, b as Plus, c as Trash2, g as Save, l as Ticket, m as Settings, n as Wallet } from "../_libs/lucide-react.mjs";
+import { t as DashboardLayout } from "./DashboardLayout-voSEHVxs.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/settings-Nrp4J6T6.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var defaultProducts = {
@@ -47,17 +47,54 @@ function SettingsPage() {
 	const [isSaved, setIsSaved] = (0, import_react.useState)(false);
 	const [activeTab, setActiveTab] = (0, import_react.useState)("tickets");
 	(0, import_react.useEffect)(() => {
-		const saved = localStorage.getItem("sindbad-products");
-		if (saved) try {
-			setProducts(JSON.parse(saved));
-		} catch (e) {
-			console.error("Failed to parse saved products");
-		}
+		fetchProducts();
 	}, []);
-	const handleSave = () => {
-		localStorage.setItem("sindbad-products", JSON.stringify(products));
-		setIsSaved(true);
-		setTimeout(() => setIsSaved(false), 2e3);
+	const fetchProducts = async () => {
+		try {
+			const token = localStorage.getItem("sindbad-token");
+			const res = await fetch(`http://localhost:5000/api/products`, { headers: { Authorization: `Bearer ${token}` } });
+			if (res.ok) {
+				const json = await res.json();
+				if (json.length === 0) return;
+				const grouped = {
+					tickets: [],
+					tokens: [],
+					bands: []
+				};
+				json.forEach((p) => {
+					const mapped = {
+						id: p._id,
+						name: p.name,
+						price: p.price
+					};
+					if (p.category === "Ticket") grouped.tickets.push(mapped);
+					else if (p.category === "Token") grouped.tokens.push(mapped);
+					else if (p.category === "Band") grouped.bands.push(mapped);
+				});
+				setProducts(grouped);
+			}
+		} catch (err) {
+			console.error("Failed to load products from API", err);
+		}
+	};
+	const handleSave = async () => {
+		try {
+			const token = localStorage.getItem("sindbad-token");
+			if ((await fetch(`http://localhost:5000/api/products/bulk`, {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json",
+					Authorization: `Bearer ${token}`
+				},
+				body: JSON.stringify(products)
+			})).ok) {
+				setIsSaved(true);
+				setTimeout(() => setIsSaved(false), 2e3);
+				await fetchProducts();
+			}
+		} catch (err) {
+			console.error("Failed to save products", err);
+		}
 	};
 	const updateProduct = (category, id, field, value) => {
 		setProducts((prev) => ({

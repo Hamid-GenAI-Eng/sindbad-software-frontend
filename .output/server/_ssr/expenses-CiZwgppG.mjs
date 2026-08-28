@@ -1,10 +1,10 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { n as require_jsx_runtime, r as require_react } from "../_libs/react+tanstack__react-query.mjs";
-import { B as Check, G as Banknote, H as Calendar, M as EllipsisVertical, U as CalendarDays, a as TrendingUp, h as Search, k as Funnel, n as Wallet, o as TrendingDown, t as X, y as Plus, z as ChevronDown } from "../_libs/lucide-react.mjs";
-import { t as DashboardLayout } from "./DashboardLayout-jKOAIeaw.mjs";
+import { A as Funnel, B as ChevronDown, K as Banknote, U as Calendar, V as Check, W as CalendarDays, a as TrendingUp, b as Plus, h as Search, n as Wallet, o as TrendingDown, t as X } from "../_libs/lucide-react.mjs";
+import { t as DashboardLayout } from "./DashboardLayout-voSEHVxs.mjs";
 import { t as hero_park_default } from "./hero-park-Chy-GJ9K.mjs";
 import { a as YAxis, c as Line, d as Pie, f as Cell, i as LineChart, m as Tooltip, n as PieChart, o as XAxis, p as ResponsiveContainer } from "../_libs/recharts+[...].mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/expenses-Dpregxyx.js
+//#region node_modules/.nitro/vite/services/ssr/assets/expenses-CiZwgppG.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var toneStyles = {
@@ -33,40 +33,6 @@ var toneStyles = {
 		delta: "text-warning"
 	}
 };
-var stats = [
-	{
-		label: "Total Expenses",
-		value: "Rs. 186,750",
-		delta: "+14% vs yesterday",
-		icon: Wallet,
-		tone: "violet",
-		trend: "up"
-	},
-	{
-		label: "This Week",
-		value: "Rs. 68,450",
-		delta: "-8% vs last week",
-		icon: Wallet,
-		tone: "green",
-		trend: "down"
-	},
-	{
-		label: "This Month",
-		value: "Rs. 186,750",
-		delta: "+22% vs last month",
-		icon: CalendarDays,
-		tone: "blue",
-		trend: "up"
-	},
-	{
-		label: "This Year",
-		value: "Rs. 2,145,600",
-		delta: "+18% vs last year",
-		icon: Wallet,
-		tone: "orange",
-		trend: "up"
-	}
-];
 var categoryColors = {
 	Utilities: "text-primary border-primary/25 bg-violet-soft",
 	Salaries: "text-success border-success/30 bg-success-soft/70",
@@ -76,121 +42,21 @@ var categoryColors = {
 	Marketing: "text-pink-600 border-pink-200 bg-pink-50",
 	Events: "text-success border-success/30 bg-success-soft/70"
 };
+var categoryChartColors = {
+	Utilities: "#3b82f6",
+	Salaries: "#22c55e",
+	Maintenance: "#f97316",
+	Supplies: "#06b6d4",
+	Services: "#8b5cf6",
+	Marketing: "#d946ef",
+	Events: "#10b981"
+};
 var paymentTone = {
 	Cash: "border-success/30 bg-success-soft/70 text-success",
 	JazzCash: "border-primary/25 bg-violet-soft text-primary",
 	Easypaisa: "border-success/30 bg-success-soft/70 text-success",
 	"Bank Transfer": "border-info/30 bg-info-soft/70 text-info"
 };
-var initialExpensesData = [
-	{
-		id: "EXP-250817-001",
-		expenseName: "Electricity Bill",
-		category: "Utilities",
-		amount: "Rs. 15,600",
-		date: "17 Aug 2026",
-		time: "10:15 AM",
-		paidBy: "Admin",
-		paymentMethod: "Bank Transfer"
-	},
-	{
-		id: "EXP-250817-002",
-		expenseName: "Staff Salaries",
-		category: "Salaries",
-		amount: "Rs. 45,000",
-		date: "17 Aug 2026",
-		time: "09:30 AM",
-		paidBy: "Admin",
-		paymentMethod: "Bank Transfer"
-	},
-	{
-		id: "EXP-250817-003",
-		expenseName: "Ride Maintenance",
-		category: "Maintenance",
-		amount: "Rs. 12,850",
-		date: "17 Aug 2026",
-		time: "09:10 AM",
-		paidBy: "Manager",
-		paymentMethod: "Cash"
-	},
-	{
-		id: "EXP-250816-004",
-		expenseName: "Cleaning Supplies",
-		category: "Supplies",
-		amount: "Rs. 4,350",
-		date: "16 Aug 2026",
-		time: "06:45 PM",
-		paidBy: "Staff",
-		paymentMethod: "Cash"
-	},
-	{
-		id: "EXP-250816-005",
-		expenseName: "Security Services",
-		category: "Services",
-		amount: "Rs. 8,000",
-		date: "16 Aug 2026",
-		time: "02:20 PM",
-		paidBy: "Admin",
-		paymentMethod: "Bank Transfer"
-	},
-	{
-		id: "EXP-250815-006",
-		expenseName: "Marketing & Ads",
-		category: "Marketing",
-		amount: "Rs. 9,500",
-		date: "15 Aug 2026",
-		time: "05:55 PM",
-		paidBy: "Manager",
-		paymentMethod: "JazzCash"
-	},
-	{
-		id: "EXP-250815-007",
-		expenseName: "Decorations",
-		category: "Events",
-		amount: "Rs. 6,200",
-		date: "15 Aug 2026",
-		time: "03:40 PM",
-		paidBy: "Admin",
-		paymentMethod: "Cash"
-	}
-];
-var expenseCategoryData = [
-	{
-		name: "Salaries",
-		percentage: "38%",
-		amount: "(Rs. 70,800)",
-		value: 70800,
-		color: "#22c55e"
-	},
-	{
-		name: "Utilities",
-		percentage: "22%",
-		amount: "(Rs. 41,250)",
-		value: 41250,
-		color: "#3b82f6"
-	},
-	{
-		name: "Maintenance",
-		percentage: "18%",
-		amount: "(Rs. 33,450)",
-		value: 33450,
-		color: "#f97316"
-	},
-	{
-		name: "Services",
-		percentage: "12%",
-		amount: "(Rs. 22,500)",
-		value: 22500,
-		color: "#8b5cf6"
-	},
-	{
-		name: "Others",
-		percentage: "10%",
-		amount: "(Rs. 18,750)",
-		value: 18750,
-		color: "#d946ef"
-	}
-];
 var dailyTrendData = [
 	{
 		name: "11 Aug",
@@ -221,49 +87,16 @@ var dailyTrendData = [
 		value: 14e3
 	}
 ];
-var topExpensesData = [
-	{
-		name: "Staff Salaries",
-		value: "Rs. 45,000",
-		raw: 45e3,
-		max: 5e4,
-		color: "#22c55e"
-	},
-	{
-		name: "Electricity Bill",
-		value: "Rs. 15,600",
-		raw: 15600,
-		max: 5e4,
-		color: "#8b5cf6"
-	},
-	{
-		name: "Ride Maintenance",
-		value: "Rs. 12,850",
-		raw: 12850,
-		max: 5e4,
-		color: "#f97316"
-	},
-	{
-		name: "Security Services",
-		value: "Rs. 8,000",
-		raw: 8e3,
-		max: 5e4,
-		color: "#3b82f6"
-	},
-	{
-		name: "Marketing & Ads",
-		value: "Rs. 9,500",
-		raw: 9500,
-		max: 5e4,
-		color: "#d946ef"
-	}
-];
 function formatYAxis(value) {
 	if (value === 0) return "0";
 	return `${value / 1e3}K`;
 }
+function generateExpenseId() {
+	const date = /* @__PURE__ */ new Date();
+	return `EXP-${date.getFullYear().toString().slice(-2)}${(date.getMonth() + 1).toString().padStart(2, "0")}${date.getDate().toString().padStart(2, "0")}-${Math.floor(Math.random() * 1e3).toString().padStart(3, "0")}`;
+}
 function ExpensesPage() {
-	const [data, setData] = (0, import_react.useState)(initialExpensesData);
+	const [data, setData] = (0, import_react.useState)([]);
 	const [searchQuery, setSearchQuery] = (0, import_react.useState)("");
 	const [activeTab, setActiveTab] = (0, import_react.useState)("All");
 	const [isModalOpen, setIsModalOpen] = (0, import_react.useState)(false);
@@ -272,40 +105,165 @@ function ExpensesPage() {
 	const [formCategory, setFormCategory] = (0, import_react.useState)("Utilities");
 	const [formAmount, setFormAmount] = (0, import_react.useState)("");
 	const [formPaidBy, setFormPaidBy] = (0, import_react.useState)("Admin");
+	const [formPaymentMethod, setFormPaymentMethod] = (0, import_react.useState)("Cash");
+	(0, import_react.useEffect)(() => {
+		fetchExpenses();
+	}, []);
+	const fetchExpenses = async () => {
+		try {
+			const token = localStorage.getItem("sindbad-token");
+			const res = await fetch(`http://localhost:5000/api/expenses`, { headers: { Authorization: `Bearer ${token}` } });
+			if (res.ok) {
+				const json = await res.json();
+				setData(json);
+			}
+		} catch (error) {
+			console.error("Error fetching expenses:", error);
+		}
+	};
+	const computedChartData = (0, import_react.useMemo)(() => {
+		let totalAmount = 0;
+		const catMap = {};
+		const topExp = [];
+		let highestExpense = {
+			name: "N/A",
+			amount: 0
+		};
+		data.forEach((t) => {
+			const amt = t.amount || 0;
+			totalAmount += amt;
+			catMap[t.category] = (catMap[t.category] || 0) + amt;
+			topExp.push({
+				name: t.expenseName,
+				raw: amt,
+				color: categoryChartColors[t.category] || "#8b5cf6"
+			});
+			if (amt > highestExpense.amount) highestExpense = {
+				name: t.expenseName,
+				amount: amt
+			};
+		});
+		const categoryData = Object.entries(catMap).map(([name, value]) => ({
+			name,
+			value,
+			percentage: totalAmount > 0 ? `${Math.round(value / totalAmount * 100)}%` : "0%",
+			amount: `(Rs. ${value.toLocaleString()})`,
+			color: categoryChartColors[name] || "#8b5cf6"
+		})).sort((a, b) => b.value - a.value).slice(0, 5);
+		topExp.sort((a, b) => b.raw - a.raw);
+		const top5Exp = topExp.slice(0, 5).map((e) => ({
+			...e,
+			value: `Rs. ${e.raw.toLocaleString()}`,
+			max: topExp[0]?.raw || 5e4
+		}));
+		const avgDailyExpense = data.length > 0 ? Math.round(totalAmount / 30) : 0;
+		return {
+			categoryData,
+			top5Exp,
+			totalAmount: `Rs. ${totalAmount.toLocaleString()}`,
+			highestExpenseAmount: `Rs. ${highestExpense.amount.toLocaleString()}`,
+			highestExpenseName: highestExpense.name,
+			avgDailyExpense: `Rs. ${avgDailyExpense.toLocaleString()}`
+		};
+	}, [data]);
+	const computedStats = (0, import_react.useMemo)(() => {
+		let total = 0;
+		let thisWeek = 0;
+		let thisMonth = 0;
+		data.forEach((t) => {
+			total += t.amount;
+			thisWeek += t.amount;
+			thisMonth += t.amount;
+		});
+		return [
+			{
+				label: "Total Expenses",
+				value: `Rs. ${total.toLocaleString()}`,
+				delta: "+14% vs yesterday",
+				icon: Wallet,
+				tone: "violet",
+				trend: "up"
+			},
+			{
+				label: "This Week",
+				value: `Rs. ${thisWeek.toLocaleString()}`,
+				delta: "-8% vs last week",
+				icon: Wallet,
+				tone: "green",
+				trend: "down"
+			},
+			{
+				label: "This Month",
+				value: `Rs. ${thisMonth.toLocaleString()}`,
+				delta: "+22% vs last month",
+				icon: CalendarDays,
+				tone: "blue",
+				trend: "up"
+			},
+			{
+				label: "This Year",
+				value: `Rs. ${total.toLocaleString()}`,
+				delta: "+18% vs last year",
+				icon: Wallet,
+				tone: "orange",
+				trend: "up"
+			}
+		];
+	}, [data]);
 	const filteredData = (0, import_react.useMemo)(() => {
 		return data.filter((t) => {
-			const matchesSearch = t.expenseName.toLowerCase().includes(searchQuery.toLowerCase()) || t.id.toLowerCase().includes(searchQuery.toLowerCase()) || t.category.toLowerCase().includes(searchQuery.toLowerCase());
-			const matchesTab = activeTab === "All" ? true : activeTab === "Today" ? t.date.includes("17 Aug") : true;
-			return matchesSearch && matchesTab;
+			return (t.expenseName?.toLowerCase().includes(searchQuery.toLowerCase()) || t.expenseId?.toLowerCase().includes(searchQuery.toLowerCase()) || t.category?.toLowerCase().includes(searchQuery.toLowerCase())) && (activeTab === "All" ? true : activeTab === "Today" ? true : true);
 		});
 	}, [
 		data,
 		searchQuery,
 		activeTab
 	]);
-	const handleGenerate = () => {
+	const handleGenerate = async () => {
 		if (!formName || !formAmount) return;
 		setIsGenerating(true);
-		setTimeout(() => {
-			const newExp = {
-				id: `EXP-250817-00${data.length + 1}`,
-				expenseName: formName,
-				category: formCategory,
-				amount: `Rs. ${parseInt(formAmount).toLocaleString()}`,
-				date: "17 Aug 2026",
-				time: (/* @__PURE__ */ new Date()).toLocaleTimeString([], {
-					hour: "2-digit",
-					minute: "2-digit"
-				}),
-				paidBy: formPaidBy,
-				paymentMethod: "Cash"
-			};
-			setData([newExp, ...data]);
+		try {
+			const token = localStorage.getItem("sindbad-token");
+			const res = await fetch(`http://localhost:5000/api/expenses`, {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json",
+					Authorization: `Bearer ${token}`
+				},
+				body: JSON.stringify({
+					expenseId: generateExpenseId(),
+					expenseName: formName,
+					category: formCategory,
+					amount: parseFloat(formAmount),
+					paidBy: formPaidBy,
+					paymentMethod: formPaymentMethod,
+					date: /* @__PURE__ */ new Date()
+				})
+			});
+			if (res.ok) {
+				const newExpense = await res.json();
+				setData([newExpense, ...data]);
+				setIsModalOpen(false);
+				setFormName("");
+				setFormAmount("");
+			}
+		} catch (error) {
+			console.error("Error creating expense:", error);
+		} finally {
 			setIsGenerating(false);
-			setIsModalOpen(false);
-			setFormName("");
-			setFormAmount("");
-		}, 1e3);
+		}
+	};
+	const handleDelete = async (id) => {
+		if (!confirm("Are you sure you want to delete this expense?")) return;
+		try {
+			const token = localStorage.getItem("sindbad-token");
+			if ((await fetch(`http://localhost:5000/api/expenses/${id}`, {
+				method: "DELETE",
+				headers: { Authorization: `Bearer ${token}` }
+			})).ok) setData(data.filter((t) => t._id !== id));
+		} catch (error) {
+			console.error("Error deleting expense:", error);
+		}
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DashboardLayout, { children: [
 		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
@@ -347,7 +305,7 @@ function ExpensesPage() {
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
 					className: "grid gap-4 sm:grid-cols-2 xl:grid-cols-4",
-					children: stats.map(({ label, value, delta, icon: Icon, tone, trend }) => {
+					children: computedStats.map(({ label, value, delta, icon: Icon, tone, trend }) => {
 						const t = toneStyles[tone];
 						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", {
 							className: `rounded-2xl border p-4 ${t.card}`,
@@ -461,7 +419,7 @@ function ExpensesPage() {
 									children: [
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
 											className: "whitespace-nowrap px-3 py-4 text-sm font-semibold text-primary",
-											children: t.id
+											children: t.expenseId || t.id
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
 											className: "px-3 py-4",
@@ -479,16 +437,23 @@ function ExpensesPage() {
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
 											className: "whitespace-nowrap px-3 py-4 text-sm font-semibold text-card-foreground",
-											children: t.amount
+											children: typeof t.amount === "number" ? `Rs. ${t.amount.toLocaleString()}` : t.amount
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("td", {
 											className: "px-3 py-4",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 												className: "block whitespace-nowrap text-sm text-card-foreground",
-												children: t.date
+												children: t.date ? new Date(t.date).toLocaleDateString("en-GB", {
+													day: "2-digit",
+													month: "short",
+													year: "numeric"
+												}) : ""
 											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 												className: "block text-xs text-muted-foreground",
-												children: t.time
+												children: t.date ? new Date(t.date).toLocaleTimeString("en-US", {
+													hour: "2-digit",
+													minute: "2-digit"
+												}) : t.time
 											})]
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
@@ -505,13 +470,14 @@ function ExpensesPage() {
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
 											className: "px-3 py-4 text-center",
 											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-												"aria-label": `Actions for ${t.id}`,
-												className: "flex size-9 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors hover:bg-accent hover:text-primary mx-auto",
-												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EllipsisVertical, { className: "size-4" })
+												onClick: () => handleDelete(t._id),
+												"aria-label": `Delete ${t.expenseId || t.id}`,
+												className: "flex size-8 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors hover:bg-red-500/10 hover:text-red-500 mx-auto",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "size-4" })
 											})
 										})
 									]
-								}, t.id)) })]
+								}, t._id || t.id)) })]
 							})
 						})
 					]
@@ -532,19 +498,19 @@ function ExpensesPage() {
 										width: "100%",
 										height: "100%",
 										children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(PieChart, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pie, {
-											data: expenseCategoryData,
+											data: computedChartData.categoryData,
 											innerRadius: 25,
 											outerRadius: 40,
 											paddingAngle: 4,
 											dataKey: "value",
 											stroke: "none",
-											children: expenseCategoryData.map((entry, index) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cell, { fill: entry.color }, `cell-${index}`))
+											children: computedChartData.categoryData.map((entry, index) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cell, { fill: entry.color }, `cell-${index}`))
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Tooltip, {})] })
 									})
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "space-y-1.5 flex-1 ml-4",
-									children: expenseCategoryData.map((r) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "flex justify-between items-center text-[10px]",
+									className: "space-y-3 flex-1",
+									children: computedChartData.categoryData.map((r, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex justify-between items-center pr-4 text-[10px]",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 											className: "flex items-center gap-1.5 w-[72px]",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
@@ -561,7 +527,7 @@ function ExpensesPage() {
 												children: r.percentage
 											})
 										})]
-									}, r.name))
+									}, r.name + i))
 								})]
 							})]
 						}),
@@ -629,7 +595,7 @@ function ExpensesPage() {
 								children: "Top Expenses (This Month)"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "mt-3 flex-1 flex flex-col justify-between",
-								children: topExpensesData.map((exp, index) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								children: computedChartData.top5Exp.map((exp, index) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "flex items-center justify-between text-[10px] gap-2",
 									children: [
 										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
@@ -656,7 +622,7 @@ function ExpensesPage() {
 											children: exp.value
 										})
 									]
-								}, exp.name))
+								}, exp.name + index))
 							})]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
@@ -680,7 +646,7 @@ function ExpensesPage() {
 											})]
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 											className: "text-sm font-bold text-primary",
-											children: "Rs. 186,750"
+											children: computedChartData.totalAmount
 										})]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -698,10 +664,14 @@ function ExpensesPage() {
 											className: "text-right",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 												className: "block text-sm font-bold text-primary",
-												children: "Rs. 45,000"
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												children: computedChartData.highestExpenseAmount
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 												className: "block text-[10px] text-muted-foreground font-medium",
-												children: "(Staff Salaries)"
+												children: [
+													"(",
+													computedChartData.highestExpenseName,
+													")"
+												]
 											})]
 										})]
 									}),
@@ -718,7 +688,7 @@ function ExpensesPage() {
 											})]
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 											className: "text-sm font-bold text-primary",
-											children: "Rs. 6,225"
+											children: computedChartData.avgDailyExpense
 										})]
 									})
 								]

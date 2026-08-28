@@ -1,8 +1,8 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { n as require_jsx_runtime, r as require_react } from "../_libs/react+tanstack__react-query.mjs";
 import { _ as useNavigate, g as Link, l as useLocation } from "../_libs/@tanstack/react-router+[...].mjs";
-import { N as Coins, O as Gauge, R as ChevronLeft, S as Menu, _ as Receipt, d as Store, i as UserRound, m as Settings, n as Wallet, t as X, u as TicketCheck, z as ChevronDown } from "../_libs/lucide-react.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/DashboardLayout-jKOAIeaw.js
+import { B as ChevronDown, C as Menu, P as Coins, d as Store, i as UserRound, k as Gauge, m as Settings, t as X, u as TicketCheck, v as Receipt, z as ChevronLeft } from "../_libs/lucide-react.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/DashboardLayout-voSEHVxs.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var sidebar_bumper_default = "/assets/sidebar-bumper-CzGwYOoh.jpg";
@@ -34,11 +34,6 @@ var navItems = [
 		label: "Tokens",
 		icon: Coins,
 		path: "/tokens"
-	},
-	{
-		label: "Bands",
-		icon: Wallet,
-		path: "/bands"
 	},
 	{
 		label: "Expenses",

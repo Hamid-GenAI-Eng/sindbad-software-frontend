@@ -741,6 +741,6 @@ function TicketsPage() {
                 </div>
               </div>
             )}
-    </DashboardLayout>
+          </div>`n    </DashboardLayout>
   );
 }

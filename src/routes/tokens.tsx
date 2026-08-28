@@ -871,6 +871,6 @@ function TokensPage() {
           </div>
         </div>
       )}
-    </DashboardLayout>
+          </div>`n    </DashboardLayout>
   );
 }

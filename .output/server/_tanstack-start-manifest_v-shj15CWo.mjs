@@ -1,4 +1,4 @@
-//#region node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-CegqsTcR.js
+//#region node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-shj15CWo.js
 var tsrStartManifest = () => ({ routes: {
 	__root__: {
 		filePath: "C:/My working/HamidTech_Ventures/Clients/Play Land Management software/frontend/src/routes/__root.tsx",
@@ -14,7 +14,7 @@ var tsrStartManifest = () => ({ routes: {
 			"/tokens"
 		],
 		preloads: [
-			"/assets/index-evH3fmRu.js",
+			"/assets/index-BFHA-aRB.js",
 			"/assets/rolldown-runtime-hePW80VL.js",
 			"/assets/useNavigate-BE50xZjc.js",
 			"/assets/link-CJ4YP44i.js"
@@ -22,7 +22,7 @@ var tsrStartManifest = () => ({ routes: {
 		scripts: [{ attrs: {
 			type: "module",
 			async: !0,
-			src: "/assets/index-evH3fmRu.js"
+			src: "/assets/index-BFHA-aRB.js"
 		} }]
 	},
 	"/": {
@@ -39,18 +39,19 @@ var tsrStartManifest = () => ({ routes: {
 		filePath: "C:/My working/HamidTech_Ventures/Clients/Play Land Management software/frontend/src/routes/bands.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/bands-Cz5IliF9.js",
-			"/assets/DashboardLayout-DyKC9zBo.js",
+			"/assets/bands-DoLDfXIA.js",
+			"/assets/DashboardLayout-CY7Uwr5C.js",
 			"/assets/sindbad-logo-BROPXMBC.js",
 			"/assets/plus-CuQS6y-d.js",
 			"/assets/clock-BKBW0uks.js",
-			"/assets/PieChart-B9Xot8uL.js",
 			"/assets/funnel-D84Z9ZqH.js",
 			"/assets/minus-CVVH-j7n.js",
 			"/assets/search-BuovkeVw.js",
 			"/assets/ticket-2grSn_NB.js",
 			"/assets/trending-up-PAKA9nlk.js",
+			"/assets/wallet-DE8SeOw4.js",
 			"/assets/generateCategoricalChart-Bt3m9uuT.js",
+			"/assets/PieChart-NcrH2Yq3.js",
 			"/assets/hero-park-RzcrJyQb.js"
 		]
 	},
@@ -58,8 +59,8 @@ var tsrStartManifest = () => ({ routes: {
 		filePath: "C:/My working/HamidTech_Ventures/Clients/Play Land Management software/frontend/src/routes/dashboard.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/dashboard-DDoWfGr6.js",
-			"/assets/DashboardLayout-DyKC9zBo.js",
+			"/assets/dashboard-DCNZFI1L.js",
+			"/assets/DashboardLayout-CY7Uwr5C.js",
 			"/assets/sindbad-logo-BROPXMBC.js",
 			"/assets/trending-down-DeGR7fO6.js",
 			"/assets/calendar-6DyjGkAz.js",
@@ -76,17 +77,18 @@ var tsrStartManifest = () => ({ routes: {
 		filePath: "C:/My working/HamidTech_Ventures/Clients/Play Land Management software/frontend/src/routes/expenses.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/expenses-BqUe6sBg.js",
-			"/assets/DashboardLayout-DyKC9zBo.js",
+			"/assets/expenses-B1qYCRAZ.js",
+			"/assets/DashboardLayout-CY7Uwr5C.js",
 			"/assets/sindbad-logo-BROPXMBC.js",
 			"/assets/trending-down-DeGR7fO6.js",
 			"/assets/calendar-6DyjGkAz.js",
 			"/assets/plus-CuQS6y-d.js",
-			"/assets/PieChart-B9Xot8uL.js",
 			"/assets/funnel-D84Z9ZqH.js",
 			"/assets/search-BuovkeVw.js",
 			"/assets/trending-up-PAKA9nlk.js",
+			"/assets/wallet-DE8SeOw4.js",
 			"/assets/generateCategoricalChart-Bt3m9uuT.js",
+			"/assets/PieChart-NcrH2Yq3.js",
 			"/assets/hero-park-RzcrJyQb.js"
 		]
 	},
@@ -94,8 +96,8 @@ var tsrStartManifest = () => ({ routes: {
 		filePath: "C:/My working/HamidTech_Ventures/Clients/Play Land Management software/frontend/src/routes/manage-invoices.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/manage-invoices-BPR4EOF4.js",
-			"/assets/DashboardLayout-DyKC9zBo.js",
+			"/assets/manage-invoices-D2YZsDwR.js",
+			"/assets/DashboardLayout-CY7Uwr5C.js",
 			"/assets/calendar-6DyjGkAz.js",
 			"/assets/funnel-D84Z9ZqH.js",
 			"/assets/search-BuovkeVw.js"
@@ -105,34 +107,37 @@ var tsrStartManifest = () => ({ routes: {
 		filePath: "C:/My working/HamidTech_Ventures/Clients/Play Land Management software/frontend/src/routes/pos.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/pos-L6atWQXv.js",
-			"/assets/DashboardLayout-DyKC9zBo.js",
+			"/assets/pos-CAQ5mWcA.js",
+			"/assets/DashboardLayout-CY7Uwr5C.js",
 			"/assets/sindbad-logo-BROPXMBC.js",
 			"/assets/plus-CuQS6y-d.js",
 			"/assets/landmark-5xLFkqpT.js",
 			"/assets/minus-CVVH-j7n.js",
 			"/assets/ticket-2grSn_NB.js",
-			"/assets/trash-2-ZPkLDhER.js"
+			"/assets/trash-2-ZPkLDhER.js",
+			"/assets/wallet-DE8SeOw4.js",
+			"/assets/ThermalReceipt-B5ZcZ8gA.js"
 		]
 	},
 	"/settings": {
 		filePath: "C:/My working/HamidTech_Ventures/Clients/Play Land Management software/frontend/src/routes/settings.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/settings-BZgJiJK-.js",
-			"/assets/DashboardLayout-DyKC9zBo.js",
+			"/assets/settings-BqoD8C3i.js",
+			"/assets/DashboardLayout-CY7Uwr5C.js",
 			"/assets/sindbad-logo-BROPXMBC.js",
 			"/assets/plus-CuQS6y-d.js",
 			"/assets/ticket-2grSn_NB.js",
-			"/assets/trash-2-ZPkLDhER.js"
+			"/assets/trash-2-ZPkLDhER.js",
+			"/assets/wallet-DE8SeOw4.js"
 		]
 	},
 	"/tickets": {
 		filePath: "C:/My working/HamidTech_Ventures/Clients/Play Land Management software/frontend/src/routes/tickets.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/tickets-WBlqJbTH.js",
-			"/assets/DashboardLayout-DyKC9zBo.js",
+			"/assets/tickets-CB35joyN.js",
+			"/assets/DashboardLayout-CY7Uwr5C.js",
 			"/assets/sindbad-logo-BROPXMBC.js",
 			"/assets/plus-CuQS6y-d.js",
 			"/assets/chevron-right-D7pfm6j4.js",
@@ -140,28 +145,32 @@ var tsrStartManifest = () => ({ routes: {
 			"/assets/minus-CVVH-j7n.js",
 			"/assets/search-BuovkeVw.js",
 			"/assets/ticket-2grSn_NB.js",
+			"/assets/trash-a5tVm_kJ.js",
 			"/assets/trending-up-PAKA9nlk.js",
 			"/assets/users-D621DwzH.js",
-			"/assets/hero-park-RzcrJyQb.js"
+			"/assets/hero-park-RzcrJyQb.js",
+			"/assets/ThermalReceipt-B5ZcZ8gA.js"
 		]
 	},
 	"/tokens": {
 		filePath: "C:/My working/HamidTech_Ventures/Clients/Play Land Management software/frontend/src/routes/tokens.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/tokens-BZf0FMM_.js",
-			"/assets/DashboardLayout-DyKC9zBo.js",
+			"/assets/tokens-GluD2YSk.js",
+			"/assets/DashboardLayout-CY7Uwr5C.js",
 			"/assets/sindbad-logo-BROPXMBC.js",
 			"/assets/plus-CuQS6y-d.js",
 			"/assets/clock-BKBW0uks.js",
-			"/assets/PieChart-B9Xot8uL.js",
 			"/assets/funnel-D84Z9ZqH.js",
 			"/assets/minus-CVVH-j7n.js",
 			"/assets/search-BuovkeVw.js",
 			"/assets/ticket-2grSn_NB.js",
+			"/assets/trash-a5tVm_kJ.js",
 			"/assets/trending-up-PAKA9nlk.js",
 			"/assets/generateCategoricalChart-Bt3m9uuT.js",
-			"/assets/hero-park-RzcrJyQb.js"
+			"/assets/PieChart-NcrH2Yq3.js",
+			"/assets/hero-park-RzcrJyQb.js",
+			"/assets/ThermalReceipt-B5ZcZ8gA.js"
 		]
 	}
 } });

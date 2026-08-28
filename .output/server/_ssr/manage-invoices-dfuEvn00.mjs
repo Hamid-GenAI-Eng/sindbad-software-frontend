@@ -1,8 +1,8 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { n as require_jsx_runtime, r as require_react } from "../_libs/react+tanstack__react-query.mjs";
-import { H as Calendar, _ as Receipt, d as Store, h as Search, k as Funnel, z as ChevronDown } from "../_libs/lucide-react.mjs";
-import { t as DashboardLayout } from "./DashboardLayout-jKOAIeaw.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/manage-invoices-CZtiiELV.js
+import { A as Funnel, B as ChevronDown, U as Calendar, d as Store, h as Search, v as Receipt } from "../_libs/lucide-react.mjs";
+import { t as DashboardLayout } from "./DashboardLayout-voSEHVxs.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/manage-invoices-dfuEvn00.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 function ManageInvoicesPage() {
@@ -10,22 +10,35 @@ function ManageInvoicesPage() {
 	const [searchQuery, setSearchQuery] = (0, import_react.useState)("");
 	const [filterMethod, setFilterMethod] = (0, import_react.useState)("All");
 	(0, import_react.useEffect)(() => {
-		try {
-			const saved = localStorage.getItem("sindbad-invoices");
-			if (saved) setInvoices(JSON.parse(saved));
-		} catch (e) {
-			console.error("Failed to load invoices", e);
-		}
+		const fetchInvoices = async () => {
+			try {
+				const token = localStorage.getItem("sindbad-token");
+				const res = await fetch(`http://localhost:5000/api/invoices`, { headers: { Authorization: `Bearer ${token}` } });
+				if (res.ok) {
+					const mapped = ((await res.json()).invoices || []).map((inv) => ({
+						...inv,
+						id: inv.invoiceId || "Unknown",
+						items: inv.items || [],
+						grandTotal: inv.grandTotal || 0,
+						paymentMethod: inv.paymentMethod || "Unknown"
+					}));
+					setInvoices(mapped);
+				}
+			} catch (e) {
+				console.error("Failed to fetch invoices", e);
+			}
+		};
+		fetchInvoices();
 	}, []);
 	const groupedInvoices = (0, import_react.useMemo)(() => {
 		let filtered = invoices.filter((inv) => {
-			const matchesSearch = inv.id.toLowerCase().includes(searchQuery.toLowerCase());
+			const matchesSearch = (inv.id || "").toLowerCase().includes(searchQuery.toLowerCase());
 			const matchesMethod = filterMethod === "All" || inv.paymentMethod === filterMethod;
 			return matchesSearch && matchesMethod;
 		});
 		const groups = {};
 		filtered.forEach((inv) => {
-			const date = new Date(inv.timestamp);
+			const date = new Date(inv.timestamp || Date.now());
 			const dateStr = date.toLocaleDateString("en-GB", {
 				day: "numeric",
 				month: "short",
@@ -137,7 +150,7 @@ function ManageInvoicesPage() {
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-px flex-1 bg-border" })
 					]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "overflow-hidden rounded-xl border border-border bg-background",
+					className: "overflow-hidden rounded-xl border border-border bg-card",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("table", {
 						className: "w-full text-left text-sm",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("thead", {
@@ -184,12 +197,12 @@ function ManageInvoicesPage() {
 										className: "px-4 py-3",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 											className: "font-semibold text-card-foreground",
-											children: [inv.items.reduce((sum, item) => sum + item.qty, 0), " items"]
+											children: [(inv.items || []).reduce((sum, item) => sum + (item.qty || 0), 0), " items"]
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 											className: "text-xs text-muted-foreground ml-2",
 											children: [
 												"(Discount: Rs. ",
-												inv.discount,
+												inv.discount || 0,
 												")"
 											]
 										})]
