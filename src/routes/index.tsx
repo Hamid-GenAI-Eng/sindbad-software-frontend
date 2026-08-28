@@ -1,5 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { Mail, Lock, ChevronRight } from "lucide-react";
+import { useState } from "react";
+import { Mail, Lock, ChevronRight, Loader2 } from "lucide-react";
 import heroPark from "@/assets/hero-park.jpg";
 import logo from "@/assets/sindbad-logo.png";
 
@@ -15,11 +16,36 @@ export const Route = createFileRoute("/")({
 
 function LoginPage() {
   const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Simulate login redirect
-    navigate({ to: "/dashboard" });
+    setError("");
+    setIsLoading(true);
+
+    try {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        localStorage.setItem("sindbad-token", data.token);
+        navigate({ to: "/dashboard" });
+      } else {
+        setError(data.message || "Invalid credentials");
+      }
+    } catch (err) {
+      setError("Server is unreachable. Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -58,6 +84,8 @@ function LoginPage() {
               <input
                 id="email"
                 type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@sindbaddaska.com"
                 required
                 className="h-11 w-full bg-transparent pl-10 pr-4 text-sm text-white placeholder:text-white/40 focus:outline-none"
@@ -79,6 +107,8 @@ function LoginPage() {
               <input
                 id="password"
                 type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
                 required
                 className="h-11 w-full bg-transparent pl-10 pr-4 text-sm text-white placeholder:text-white/40 focus:outline-none"
@@ -97,13 +127,29 @@ function LoginPage() {
             </label>
           </div>
 
+          {error && (
+            <div className="rounded-xl bg-red-500/10 border border-red-500/20 p-3 text-sm text-red-400 text-center">
+              {error}
+            </div>
+          )}
+
           <button 
             type="submit"
-            className="group relative flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-brand text-base font-bold text-primary-foreground shadow-card transition-all hover:opacity-90 hover:shadow-lg hover:shadow-primary/20 mt-4 overflow-hidden"
+            disabled={isLoading}
+            className="group relative flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-brand text-base font-bold text-primary-foreground shadow-card transition-all hover:opacity-90 hover:shadow-lg hover:shadow-primary/20 mt-4 overflow-hidden disabled:opacity-70 disabled:cursor-not-allowed"
           >
             <span className="relative z-10 flex items-center gap-2">
-              Sign In
-              <ChevronRight className="size-4 transition-transform group-hover:translate-x-1" />
+              {isLoading ? (
+                <>
+                  <Loader2 className="size-4 animate-spin" />
+                  Verifying...
+                </>
+              ) : (
+                <>
+                  Sign In
+                  <ChevronRight className="size-4 transition-transform group-hover:translate-x-1" />
+                </>
+              )}
             </span>
             {/* Glossy overlay effect */}
             <div className="absolute inset-0 z-0 bg-gradient-to-t from-black/10 to-transparent" />

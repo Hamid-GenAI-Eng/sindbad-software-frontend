@@ -13,6 +13,9 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as BandsRouteImport } from './routes/bands'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as ExpensesRouteImport } from './routes/expenses'
+import { Route as ManageInvoicesRouteImport } from './routes/manage-invoices'
+import { Route as PosRouteImport } from './routes/pos'
+import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as TicketsRouteImport } from './routes/tickets'
 import { Route as TokensRouteImport } from './routes/tokens'
 
@@ -36,6 +39,21 @@ const ExpensesRoute = ExpensesRouteImport.update({
   path: '/expenses',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ManageInvoicesRoute = ManageInvoicesRouteImport.update({
+  id: '/manage-invoices',
+  path: '/manage-invoices',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PosRoute = PosRouteImport.update({
+  id: '/pos',
+  path: '/pos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TicketsRoute = TicketsRouteImport.update({
   id: '/tickets',
   path: '/tickets',
@@ -52,6 +70,9 @@ export interface FileRoutesByFullPath {
   '/bands': typeof BandsRoute
   '/dashboard': typeof DashboardRoute
   '/expenses': typeof ExpensesRoute
+  '/manage-invoices': typeof ManageInvoicesRoute
+  '/pos': typeof PosRoute
+  '/settings': typeof SettingsRoute
   '/tickets': typeof TicketsRoute
   '/tokens': typeof TokensRoute
 }
@@ -60,6 +81,9 @@ export interface FileRoutesByTo {
   '/bands': typeof BandsRoute
   '/dashboard': typeof DashboardRoute
   '/expenses': typeof ExpensesRoute
+  '/manage-invoices': typeof ManageInvoicesRoute
+  '/pos': typeof PosRoute
+  '/settings': typeof SettingsRoute
   '/tickets': typeof TicketsRoute
   '/tokens': typeof TokensRoute
 }
@@ -69,21 +93,44 @@ export interface FileRoutesById {
   '/bands': typeof BandsRoute
   '/dashboard': typeof DashboardRoute
   '/expenses': typeof ExpensesRoute
+  '/manage-invoices': typeof ManageInvoicesRoute
+  '/pos': typeof PosRoute
+  '/settings': typeof SettingsRoute
   '/tickets': typeof TicketsRoute
   '/tokens': typeof TokensRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/bands' | '/dashboard' | '/expenses' | '/tickets' | '/tokens'
+    | '/'
+    | '/bands'
+    | '/dashboard'
+    | '/expenses'
+    | '/manage-invoices'
+    | '/pos'
+    | '/settings'
+    | '/tickets'
+    | '/tokens'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/bands' | '/dashboard' | '/expenses' | '/tickets' | '/tokens'
+  to:
+    | '/'
+    | '/bands'
+    | '/dashboard'
+    | '/expenses'
+    | '/manage-invoices'
+    | '/pos'
+    | '/settings'
+    | '/tickets'
+    | '/tokens'
   id:
     | '__root__'
     | '/'
     | '/bands'
     | '/dashboard'
     | '/expenses'
+    | '/manage-invoices'
+    | '/pos'
+    | '/settings'
     | '/tickets'
     | '/tokens'
   fileRoutesById: FileRoutesById
@@ -93,6 +140,9 @@ export interface RootRouteChildren {
   BandsRoute: typeof BandsRoute
   DashboardRoute: typeof DashboardRoute
   ExpensesRoute: typeof ExpensesRoute
+  ManageInvoicesRoute: typeof ManageInvoicesRoute
+  PosRoute: typeof PosRoute
+  SettingsRoute: typeof SettingsRoute
   TicketsRoute: typeof TicketsRoute
   TokensRoute: typeof TokensRoute
 }
@@ -127,6 +177,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExpensesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/manage-invoices': {
+      id: '/manage-invoices'
+      path: '/manage-invoices'
+      fullPath: '/manage-invoices'
+      preLoaderRoute: typeof ManageInvoicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pos': {
+      id: '/pos'
+      path: '/pos'
+      fullPath: '/pos'
+      preLoaderRoute: typeof PosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tickets': {
       id: '/tickets'
       path: '/tickets'
@@ -149,6 +220,9 @@ const rootRouteChildren: RootRouteChildren = {
   BandsRoute: BandsRoute,
   DashboardRoute: DashboardRoute,
   ExpensesRoute: ExpensesRoute,
+  ManageInvoicesRoute: ManageInvoicesRoute,
+  PosRoute: PosRoute,
+  SettingsRoute: SettingsRoute,
   TicketsRoute: TicketsRoute,
   TokensRoute: TokensRoute,
 }

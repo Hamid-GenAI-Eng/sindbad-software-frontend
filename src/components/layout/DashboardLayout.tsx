@@ -1,4 +1,4 @@
-import { Link, useLocation } from "@tanstack/react-router";
+import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import {
   Coins,
   Gauge,
@@ -7,6 +7,7 @@ import {
   type LucideIcon,
   Receipt,
   Settings,
+  Store,
   TicketCheck,
   UserRound,
   Users,
@@ -16,24 +17,46 @@ import {
   X,
   ChevronLeft,
 } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useState, useEffect, type ReactNode } from "react";
 
 import logo from "@/assets/sindbad-logo.png";
 import sidebarBumper from "@/assets/sidebar-bumper.jpg";
 import avatarAdmin from "@/assets/avatar-admin.png";
 
-const navItems: { label: string; icon: LucideIcon; path: string }[] = [
+const navItems: { label: string; icon: LucideIcon; path: string; subItems?: {label: string, path: string}[] }[] = [
   { label: "Dashboard", icon: Gauge, path: "/dashboard" },
+  { 
+    label: "Quick Sale", 
+    icon: Store, 
+    path: "/pos",
+    subItems: [
+      { label: "New Invoice", path: "/pos" },
+      { label: "Manage Invoices", path: "/manage-invoices" }
+    ]
+  },
   { label: "Tickets", icon: TicketCheck, path: "/tickets" },
   { label: "Tokens", icon: Coins, path: "/tokens" },
-  { label: "Bands", icon: Wallet, path: "/bands" },
+  // { label: "Bands", icon: Wallet, path: "/bands" },
   { label: "Expenses", icon: Receipt, path: "/expenses" },
 ];
 
 export function DashboardLayout({ children }: { children: ReactNode }) {
   const location = useLocation();
+  const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [desktopCollapsed, setDesktopCollapsed] = useState(false);
+
+  useEffect(() => {
+    const token = localStorage.getItem("sindbad-token");
+    if (!token) {
+      navigate({ to: "/" });
+    }
+  }, [navigate, location.pathname]);
+
+  const handleLogout = () => {
+    localStorage.removeItem("sindbad-token");
+    navigate({ to: "/" });
+  };
 
   return (
     <div className="min-h-screen bg-background font-sans text-foreground">
@@ -88,28 +111,54 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
 
           <nav className={`mt-4 flex-1 space-y-1.5 ${desktopCollapsed ? "px-2 pt-8" : "px-3"}`}>
             {navItems.map((item) => {
-              const active = location.pathname === item.path;
+              const active = location.pathname === item.path || (item.subItems && item.subItems.some(sub => location.pathname === sub.path));
               return (
-                <Link
-                  key={item.label}
-                  to={item.path}
-                  onClick={() => setSidebarOpen(false)}
-                  className={`group flex items-center rounded-xl py-3 text-sm font-semibold transition-all ${
-                    active
-                      ? "bg-gradient-brand text-primary-foreground shadow-card"
-                      : "text-sidebar-foreground hover:bg-white/10 hover:text-white"
-                  } ${desktopCollapsed ? "justify-center px-0" : "gap-3 px-4"}`}
-                  title={desktopCollapsed ? item.label : undefined}
-                >
-                  <item.icon
-                    className={`size-5 shrink-0 ${
+                <div key={item.label} className="group relative">
+                  <Link
+                    to={item.path}
+                    onClick={() => setSidebarOpen(false)}
+                    className={`flex items-center rounded-xl py-3 text-sm font-semibold transition-all ${
                       active
-                        ? "text-primary-foreground"
-                        : "text-sidebar-foreground/80 group-hover:text-white"
-                    }`}
-                  />
-                  {!desktopCollapsed && <span>{item.label}</span>}
-                </Link>
+                        ? "bg-gradient-brand text-primary-foreground shadow-card"
+                        : "text-sidebar-foreground hover:bg-white/10 hover:text-white"
+                    } ${desktopCollapsed ? "justify-center px-0" : "gap-3 px-4"}`}
+                    title={desktopCollapsed ? item.label : undefined}
+                  >
+                    <item.icon
+                      className={`size-5 shrink-0 ${
+                        active
+                          ? "text-primary-foreground"
+                          : "text-sidebar-foreground/80 group-hover:text-white"
+                      }`}
+                    />
+                    {!desktopCollapsed && <span>{item.label}</span>}
+                  </Link>
+
+                  {/* Submenu Dropdown */}
+                  {item.subItems && (
+                    <div className={`absolute left-0 top-full mt-1 w-full bg-[#0a0514]/95 backdrop-blur-xl border border-white/10 rounded-xl p-1.5 shadow-2xl transition-all duration-300 opacity-0 invisible group-hover:opacity-100 group-hover:visible origin-top scale-95 group-hover:scale-100 z-50 ${desktopCollapsed ? "left-full top-0 mt-0 ml-2 min-w-[160px] origin-left" : ""}`}>
+                      <div className="flex flex-col gap-0.5">
+                        {item.subItems.map(sub => {
+                          const subActive = location.pathname === sub.path;
+                          return (
+                            <Link
+                              key={sub.label}
+                              to={sub.path}
+                              onClick={() => setSidebarOpen(false)}
+                              className={`rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors ${
+                                subActive 
+                                  ? "bg-primary text-primary-foreground" 
+                                  : "text-sidebar-foreground hover:bg-white/10 hover:text-white"
+                              }`}
+                            >
+                              {sub.label}
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </div>
               );
             })}
           </nav>
@@ -138,25 +187,43 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
           )}
 
           {/* User Profile */}
-          <div className={`mt-auto flex items-center border-t border-white/10 py-5 ${desktopCollapsed ? "justify-center px-0" : "gap-3 px-5"}`}>
+          <div className={`mt-auto relative group flex items-center border-t border-white/10 py-5 ${desktopCollapsed ? "justify-center px-0" : "gap-3 px-5"} cursor-pointer`}>
             <img
               src={avatarAdmin}
               alt="Hamid Saifullah"
               width={128}
               height={128}
-              className="size-10 shrink-0 rounded-full border-2 border-primary/20 bg-muted object-cover"
+              className="size-10 shrink-0 rounded-full border-2 border-primary/20 bg-muted object-cover relative z-10"
             />
             {!desktopCollapsed && (
               <>
-                <span className="flex-1 overflow-hidden">
+                <span className="flex-1 overflow-hidden relative z-10">
                   <span className="truncate block text-sm font-bold text-white">
                     Hamid Saifullah
                   </span>
                   <span className="block text-xs text-sidebar-foreground/60">Admin</span>
                 </span>
-                <ChevronDown className="size-4 text-sidebar-foreground/70 shrink-0" />
+                <ChevronDown className="size-4 text-sidebar-foreground/70 shrink-0 relative z-10" />
               </>
             )}
+
+            {/* Dropdown Menu */}
+            <div className={`absolute bottom-full mb-3 origin-bottom-left rounded-2xl bg-[#0a0514]/95 backdrop-blur-xl border border-white/10 shadow-2xl transition-all duration-300 opacity-0 invisible group-hover:opacity-100 group-hover:visible scale-95 group-hover:scale-100 z-50 ${desktopCollapsed ? "left-4 min-w-[160px]" : "left-4 right-4"}`}>
+              <div className="flex flex-col p-1.5 gap-0.5">
+                <Link to="/settings" className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-sidebar-foreground hover:bg-white/10 hover:text-white transition-colors">
+                  <Settings className="size-4 text-primary" />
+                  System Settings
+                </Link>
+                <div className="h-px bg-white/10 my-1 mx-2" />
+                <button 
+                  onClick={handleLogout}
+                  className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-sidebar-foreground hover:bg-red-500/20 hover:text-red-400 transition-colors text-left"
+                >
+                  <UserRound className="size-4 text-red-500/70" />
+                  Logout
+                </button>
+              </div>
+            </div>
           </div>
         </aside>
 

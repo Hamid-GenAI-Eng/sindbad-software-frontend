@@ -1,0 +1,219 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { DashboardLayout } from "@/components/layout/DashboardLayout";
+import { Receipt, Search, Filter, ChevronDown, Calendar as CalendarIcon, Store } from "lucide-react";
+import { useState, useEffect, useMemo } from "react";
+
+export const Route = createFileRoute("/manage-invoices")({
+  head: () => ({
+    meta: [
+      { title: "Manage Invoices — Sindbad Daska" },
+      { name: "description", content: "View and manage all POS invoices." },
+    ],
+  }),
+  component: ManageInvoicesPage,
+});
+
+interface InvoiceItem {
+  id: string;
+  name: string;
+  price: number;
+  category: string;
+  qty: number;
+}
+
+interface Invoice {
+  id: string;
+  timestamp: string;
+  items: InvoiceItem[];
+  subTotal: number;
+  discount: number;
+  grandTotal: number;
+  paymentMethod: string;
+}
+
+function ManageInvoicesPage() {
+  const [invoices, setInvoices] = useState<Invoice[]>([]);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [filterMethod, setFilterMethod] = useState("All");
+
+  useEffect(() => {
+    const fetchInvoices = async () => {
+      try {
+        const token = localStorage.getItem("sindbad-token");
+        const res = await fetch("http://localhost:5000/api/invoices", {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        if (res.ok) {
+          const json = await res.json();
+          const mapped = json.invoices.map((inv: any) => ({
+            ...inv,
+            id: inv.invoiceId,
+          }));
+          setInvoices(mapped);
+        }
+      } catch (e) {
+        console.error("Failed to fetch invoices", e);
+      }
+    };
+    fetchInvoices();
+  }, []);
+
+  // Filter and group invoices
+  const groupedInvoices = useMemo(() => {
+    let filtered = invoices.filter(inv => {
+      const matchesSearch = inv.id.toLowerCase().includes(searchQuery.toLowerCase());
+      const matchesMethod = filterMethod === "All" || inv.paymentMethod === filterMethod;
+      return matchesSearch && matchesMethod;
+    });
+
+    const groups: Record<string, Invoice[]> = {};
+    filtered.forEach(inv => {
+      // Create a nice date string (e.g., "17 Aug 2026")
+      const date = new Date(inv.timestamp);
+      const dateStr = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+      
+      // Determine if it's "Today", "Yesterday", or the date
+      const today = new Date();
+      const yesterday = new Date();
+      yesterday.setDate(today.getDate() - 1);
+      
+      const isToday = date.toDateString() === today.toDateString();
+      const isYesterday = date.toDateString() === yesterday.toDateString();
+      
+      let groupKey = dateStr;
+      if (isToday) groupKey = "Today";
+      else if (isYesterday) groupKey = "Yesterday";
+      
+      if (!groups[groupKey]) groups[groupKey] = [];
+      groups[groupKey].push(inv);
+    });
+    
+    return groups;
+  }, [invoices, searchQuery, filterMethod]);
+
+  const paymentTone: Record<string, string> = {
+    Cash: "border-success/30 bg-success-soft/70 text-success",
+    JazzCash: "border-primary/25 bg-violet-soft text-primary",
+    Easypaisa: "border-success/30 bg-success-soft/70 text-success",
+    Bank: "border-info/30 bg-info-soft/70 text-info",
+  };
+
+  return (
+    <DashboardLayout>
+      <div className="flex h-[calc(100vh-2rem)] flex-col gap-6 px-4 py-4 md:px-6">
+        <header className="flex items-center justify-between shrink-0">
+          <div className="flex items-center gap-4">
+            <div className="flex size-12 items-center justify-center rounded-xl bg-gradient-brand shadow-card">
+              <Receipt className="size-6 text-white" />
+            </div>
+            <div>
+              <h1 className="text-2xl font-extrabold tracking-tight text-card-foreground">
+                Manage Invoices
+              </h1>
+              <p className="text-sm text-muted-foreground">
+                View past POS transactions organized by date.
+              </p>
+            </div>
+          </div>
+          
+          <div className="flex items-center gap-3">
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={e => setSearchQuery(e.target.value)}
+                placeholder="Search Invoice ID..."
+                className="h-10 w-[240px] rounded-xl border border-border bg-card pl-9 pr-4 text-sm text-card-foreground placeholder:text-muted-foreground focus:border-primary/40 focus:outline-none"
+              />
+            </div>
+            <div className="relative group">
+              <button className="flex h-10 items-center gap-2 rounded-xl border border-border bg-card px-4 text-sm font-medium text-card-foreground hover:bg-muted transition-colors">
+                <Filter className="size-4" /> 
+                {filterMethod} 
+                <ChevronDown className="size-4 text-muted-foreground" />
+              </button>
+              <div className="absolute right-0 top-full mt-1 hidden w-32 flex-col rounded-xl border border-border bg-card p-1 shadow-xl group-hover:flex z-50">
+                {["All", "Cash", "Easypaisa", "Bank"].map(m => (
+                  <button 
+                    key={m} 
+                    onClick={() => setFilterMethod(m)}
+                    className="rounded-lg px-3 py-2 text-left text-sm font-medium hover:bg-muted"
+                  >
+                    {m}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div className="flex-1 overflow-y-auto min-h-0 bg-card rounded-2xl border border-border shadow-card p-5">
+          {Object.keys(groupedInvoices).length === 0 ? (
+            <div className="h-full flex flex-col items-center justify-center text-muted-foreground space-y-4">
+              <Store className="size-16 opacity-20" />
+              <p className="text-lg font-medium text-card-foreground">No invoices found</p>
+              <p className="text-sm">Complete a transaction in Quick Sale to generate an invoice.</p>
+            </div>
+          ) : (
+            <div className="space-y-8 pb-8">
+              {Object.entries(groupedInvoices).map(([dateLabel, invs]) => (
+                <section key={dateLabel}>
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="h-px flex-1 bg-border" />
+                    <h3 className="text-sm font-bold text-muted-foreground flex items-center gap-2">
+                      <CalendarIcon className="size-4" /> {dateLabel}
+                    </h3>
+                    <div className="h-px flex-1 bg-border" />
+                  </div>
+                  
+                  <div className="overflow-hidden rounded-xl border border-border bg-card">
+                    <table className="w-full text-left text-sm">
+                      <thead className="bg-muted/50 border-b border-border">
+                        <tr>
+                          <th className="px-4 py-3 font-semibold text-muted-foreground">Invoice ID</th>
+                          <th className="px-4 py-3 font-semibold text-muted-foreground">Time</th>
+                          <th className="px-4 py-3 font-semibold text-muted-foreground">Items</th>
+                          <th className="px-4 py-3 font-semibold text-muted-foreground">Payment Method</th>
+                          <th className="px-4 py-3 font-semibold text-muted-foreground text-right">Grand Total</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-border">
+                        {invs.map(inv => (
+                          <tr key={inv.id} className="hover:bg-muted/30 transition-colors">
+                            <td className="px-4 py-3 font-bold text-primary">{inv.id}</td>
+                            <td className="px-4 py-3 text-card-foreground">
+                              {new Date(inv.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                            </td>
+                            <td className="px-4 py-3">
+                              <span className="font-semibold text-card-foreground">
+                                {inv.items.reduce((sum, item) => sum + item.qty, 0)} items
+                              </span>
+                              <span className="text-xs text-muted-foreground ml-2">
+                                (Discount: Rs. {inv.discount})
+                              </span>
+                            </td>
+                            <td className="px-4 py-3">
+                              <span
+                                className={`inline-flex items-center whitespace-nowrap rounded-lg border px-2.5 py-1 text-[11px] font-bold ${paymentTone[inv.paymentMethod] || "border-border bg-muted text-card-foreground"}`}
+                              >
+                                {inv.paymentMethod}
+                              </span>
+                            </td>
+                            <td className="px-4 py-3 text-right font-extrabold text-card-foreground">
+                              Rs. {inv.grandTotal.toLocaleString()}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </DashboardLayout>
+  );
+}

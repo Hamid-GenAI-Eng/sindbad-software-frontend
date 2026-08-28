@@ -40,7 +40,7 @@ import {
 } from "recharts";
 import { PieChart, Pie, Cell } from "recharts";
 import logo from "@/assets/sindbad-logo.png";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import heroPark from "@/assets/hero-park.jpg";
 
@@ -87,110 +87,13 @@ const toneStyles: Record<
   },
 };
 
-const stats = [
-  {
-    label: "Total Revenue",
-    value: "Rs. 428,500",
-    delta: "+15% vs yesterday",
-    icon: Landmark,
-    tone: "violet",
-    trend: "up",
-  },
-  {
-    label: "Total Visitors",
-    value: "2,450",
-    delta: "+5% vs yesterday",
-    icon: Users,
-    tone: "green",
-    trend: "up",
-  },
-  {
-    label: "Tickets Sold",
-    value: "845",
-    delta: "-2% vs yesterday",
-    icon: Ticket,
-    tone: "orange",
-    trend: "down",
-  },
-  {
-    label: "Net Profit",
-    value: "Rs. 320,100",
-    delta: "+12% vs yesterday",
-    icon: TrendingUp,
-    tone: "blue",
-    trend: "up",
-  },
-];
-
 const moduleColors: Record<string, string> = {
   Tickets: "text-warning border-warning/30 bg-warning-soft/80",
   Bands: "text-primary border-primary/25 bg-violet-soft",
   Tokens: "text-info border-info/30 bg-info-soft/70",
   Expenses: "text-pink-600 border-pink-200 bg-pink-50",
+  POS: "text-primary border-primary/25 bg-primary/10",
 };
-
-const recentActivityData = [
-  {
-    id: "TRX-250817-001",
-    description: "Family Package Ticket (x4)",
-    module: "Tickets",
-    amount: "+ Rs. 1,600",
-    date: "17 Aug 2026",
-    time: "12:45 PM",
-    status: "Completed",
-    type: "income"
-  },
-  {
-    id: "TRX-250817-002",
-    description: "Premium Band (x2)",
-    module: "Bands",
-    amount: "+ Rs. 800",
-    date: "17 Aug 2026",
-    time: "12:30 PM",
-    status: "Completed",
-    type: "income"
-  },
-  {
-    id: "TRX-250817-003",
-    description: "Ride Maintenance (Spin Zone)",
-    module: "Expenses",
-    amount: "- Rs. 4,500",
-    date: "17 Aug 2026",
-    time: "11:15 AM",
-    status: "Paid",
-    type: "expense"
-  },
-  {
-    id: "TRX-250817-004",
-    description: "Token Top-up (x20)",
-    module: "Tokens",
-    amount: "+ Rs. 400",
-    date: "17 Aug 2026",
-    time: "10:50 AM",
-    status: "Completed",
-    type: "income"
-  },
-  {
-    id: "TRX-250817-005",
-    description: "Electricity Bill (Partial)",
-    module: "Expenses",
-    amount: "- Rs. 15,000",
-    date: "17 Aug 2026",
-    time: "09:00 AM",
-    status: "Paid",
-    type: "expense"
-  },
-];
-
-const revenueVsExpensesData = [
-  { name: "11 Aug", revenue: 200, expenses: 50 },
-  { name: "12 Aug", revenue: 250, expenses: 60 },
-  { name: "13 Aug", revenue: 180, expenses: 40 },
-  { name: "14 Aug", revenue: 300, expenses: 80 },
-  { name: "15 Aug", revenue: 320, expenses: 90 },
-  { name: "16 Aug", revenue: 410, expenses: 110 },
-  { name: "17 Aug", revenue: 428, expenses: 108 },
-];
 
 function formatYAxis(value: number) {
   if (value === 0) return "0";
@@ -200,6 +103,79 @@ function formatYAxis(value: number) {
 function DashboardPage() {
   const [reportGenerated, setReportGenerated] = useState(false);
   const [showReportModal, setShowReportModal] = useState(false);
+
+  const [apiStats, setApiStats] = useState({
+    totalRevenue: 0,
+    totalVisitors: 0,
+    ticketsSold: 0,
+    netProfit: 0,
+  });
+  const [recentActivityData, setRecentActivityData] = useState<any[]>([]);
+  const [revenueVsExpensesData, setRevenueVsExpensesData] = useState<any[]>([]);
+  const [moduleSales, setModuleSales] = useState<any[]>([]);
+
+  useEffect(() => {
+    const fetchDashboardStats = async () => {
+      try {
+        const token = localStorage.getItem("sindbad-token");
+        const res = await fetch("http://localhost:5000/api/dashboard/stats", {
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        });
+        const json = await res.json();
+        if (json.success) {
+          setApiStats({
+            totalRevenue: json.data.totalRevenue,
+            totalVisitors: json.data.totalVisitors,
+            ticketsSold: json.data.ticketsSold,
+            netProfit: json.data.netProfit,
+          });
+          setRecentActivityData(json.data.recentActivity);
+          setRevenueVsExpensesData(json.data.revenueVsExpensesData);
+          setModuleSales(json.data.moduleSales);
+        }
+      } catch (err) {
+        console.error("Failed to fetch dashboard stats", err);
+      }
+    };
+    fetchDashboardStats();
+  }, []);
+
+  const stats = [
+    {
+      label: "Total Revenue",
+      value: `Rs. ${apiStats.totalRevenue.toLocaleString()}`,
+      delta: "",
+      icon: Landmark,
+      tone: "violet",
+      trend: "up",
+    },
+    {
+      label: "Total Visitors",
+      value: apiStats.totalVisitors.toLocaleString(),
+      delta: "",
+      icon: Users,
+      tone: "green",
+      trend: "up",
+    },
+    {
+      label: "Tickets Sold",
+      value: apiStats.ticketsSold.toLocaleString(),
+      delta: "",
+      icon: Ticket,
+      tone: "orange",
+      trend: "up",
+    },
+    {
+      label: apiStats.netProfit < 0 ? "Net Loss" : "Net Profit",
+      value: `Rs. ${Math.abs(apiStats.netProfit).toLocaleString()}`,
+      delta: "",
+      icon: apiStats.netProfit < 0 ? TrendingDown : TrendingUp,
+      tone: apiStats.netProfit < 0 ? "orange" : "blue",
+      trend: apiStats.netProfit < 0 ? "down" : "up",
+    },
+  ];
 
   const handleGenerateReport = (e: React.FormEvent) => {
     e.preventDefault();

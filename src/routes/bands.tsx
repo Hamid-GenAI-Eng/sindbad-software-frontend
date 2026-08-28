@@ -17,6 +17,8 @@ import {
   TrendingUp,
   Wallet,
   Info,
+  X,
+  Check
 } from "lucide-react";
 import {
   LineChart,
@@ -28,6 +30,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
+import { useState, useMemo } from "react";
 
 import heroPark from "@/assets/hero-park.jpg";
 
@@ -105,7 +108,7 @@ const stats = [
   },
 ];
 
-const bandsData = [
+const initialBandsData = [
   {
     id: "BND-250817-001",
     customerName: "Usman Ahmad",
@@ -188,6 +191,54 @@ const soldOverTimeData = [
 ];
 
 function BandsPage() {
+  const [data, setData] = useState(initialBandsData);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [activeTab, setActiveTab] = useState("All Bands");
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isGenerating, setIsGenerating] = useState(false);
+  
+  // Modal Form State
+  const [formQty, setFormQty] = useState(1);
+  const [formName, setFormName] = useState("");
+  const [formBandType, setFormBandType] = useState("Standard Band (10 Rides)");
+
+  const filteredData = useMemo(() => {
+    return data.filter(t => {
+      const matchesSearch = t.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                            t.customerName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                            t.customerPhone.includes(searchQuery);
+                            
+      const matchesTab = activeTab === "All Bands" ? true :
+                         activeTab === "Today" ? t.date.includes("17 Aug") :
+                         activeTab === "Active" ? t.status === "Active" : true;
+                         
+      return matchesSearch && matchesTab;
+    });
+  }, [data, searchQuery, activeTab]);
+
+  const handleGenerate = () => {
+    setIsGenerating(true);
+    setTimeout(() => {
+      const newBand = {
+        id: `BND-250817-00${data.length + 1}`,
+        customerName: formName || "Walk-in Customer",
+        customerPhone: "-",
+        bandType: formBandType.includes("Standard") ? "Standard Band" : "Premium Band",
+        ridesAllowed: formBandType.includes("Standard") ? 10 : 99,
+        ridesUsed: 0,
+        date: "17 Aug 2026",
+        time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
+        status: "Active",
+      };
+      // If qty > 1, we could add multiple, but for mock demo we just add one row.
+      setData([newBand, ...data]);
+      setIsGenerating(false);
+      setIsModalOpen(false);
+      setFormName("");
+      setFormQty(1);
+    }, 1000);
+  };
+
   return (
     <DashboardLayout>
       {/* Hero */}
@@ -211,142 +262,137 @@ function BandsPage() {
             Manage unlimited ride access bands.<br/>One band = <strong>10 rides</strong> on any attraction!
           </p>
         </div>
-
-        <div className="absolute right-6 top-6 flex items-center gap-3">
-          <button className="flex items-center gap-2 rounded-full bg-card px-4 py-2.5 text-sm font-semibold text-card-foreground shadow-card">
-            <CalendarDays className="size-4 text-primary" />
-            17 Aug, 2026
-            <ChevronDown className="size-4 text-muted-foreground" />
-          </button>
-          <button
-            aria-label="Notifications"
-            className="relative flex size-11 items-center justify-center rounded-full bg-card shadow-card"
-          >
-            <Bell className="size-5 text-primary" />
-            <span className="absolute -right-1 -top-1 flex size-5 items-center justify-center rounded-full bg-warning text-[11px] font-bold text-primary-foreground">
-              8
-            </span>
-          </button>
-        </div>
       </header>
 
       {/* Body */}
-      <div className="grid gap-5 p-5 pt-4 xl:grid-cols-[minmax(0,1fr)_340px]">
-        <div className="min-w-0 space-y-5">
-          {/* Stats */}
-          <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            {stats.map(({ label, value, delta, icon: Icon, tone }) => {
-              const t = toneStyles[tone]!;
-              return (
-                <article
-                  key={label}
-                  className={`rounded-2xl border p-4 ${t.card}`}
-                >
-                  <div className="flex items-start gap-3">
+      <div className="p-5 pt-4 space-y-5">
+        {/* Stats */}
+        <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {stats.map(({ label, value, delta, icon: Icon, tone }) => {
+            const t = toneStyles[tone]!;
+            return (
+              <article
+                key={label}
+                className={`rounded-2xl border p-4 ${t.card}`}
+              >
+                <div className="flex items-start gap-3">
+                  <span
+                    className={`flex size-11 shrink-0 items-center justify-center rounded-xl ${t.chip}`}
+                  >
+                    <Icon className="size-5" />
+                  </span>
+                  <span>
                     <span
-                      className={`flex size-11 shrink-0 items-center justify-center rounded-xl ${t.chip}`}
+                      className={`block text-[13px] font-semibold ${t.label}`}
                     >
-                      <Icon className="size-5" />
+                      {label}
                     </span>
-                    <span>
-                      <span
-                        className={`block text-[13px] font-semibold ${t.label}`}
-                      >
-                        {label}
-                      </span>
-                      <span className="mt-0.5 block whitespace-nowrap text-[22px] font-extrabold tracking-tight text-card-foreground">
-                        {value}
-                      </span>
+                    <span className="mt-0.5 block whitespace-nowrap text-[22px] font-extrabold tracking-tight text-card-foreground">
+                      {value}
                     </span>
-                  </div>
-                  <div className="mt-4 flex items-center justify-between">
-                    <span className={`text-xs font-semibold ${t.delta}`}>
-                      {delta}
-                    </span>
-                    {delta === "No change" ? (
-                      <Minus className={`size-5 ${t.delta}`} />
-                    ) : (
-                      <TrendingUp className={`size-5 ${t.delta}`} />
-                    )}
-                  </div>
-                </article>
-              );
-            })}
-          </section>
+                  </span>
+                </div>
+                <div className="mt-4 flex items-center justify-between">
+                  <span className={`text-xs font-semibold ${t.delta}`}>
+                    {delta}
+                  </span>
+                  {delta === "No change" ? (
+                    <Minus className={`size-5 ${t.delta}`} />
+                  ) : (
+                    <TrendingUp className={`size-5 ${t.delta}`} />
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </section>
 
-          {/* Bands Table */}
-          <section className="rounded-2xl border border-border bg-card p-5 shadow-card">
-            <div className="flex flex-wrap items-center gap-4">
-              <div className="flex flex-1 items-center gap-3">
-                <span className="flex size-10 items-center justify-center rounded-xl bg-warning-soft">
-                  <Ticket className="size-5 text-warning" style={{ transform: "rotate(45deg)" }} />
-                </span>
-                <h2 className="text-xl font-bold tracking-tight text-card-foreground">
-                  All Bands
-                </h2>
-              </div>
+        {/* Bands Table */}
+        <section className="rounded-2xl border border-border bg-card p-5 shadow-card w-full">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <span className="flex size-10 items-center justify-center rounded-xl bg-warning-soft">
+                <Ticket className="size-5 text-warning" style={{ transform: "rotate(45deg)" }} />
+              </span>
+              <h2 className="text-xl font-bold tracking-tight text-card-foreground">
+                All Bands
+              </h2>
+            </div>
+            
+            <div className="flex items-center gap-3">
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
                 <input
                   type="search"
+                  value={searchQuery}
+                  onChange={e => setSearchQuery(e.target.value)}
                   placeholder="Search by band ID or customer..."
                   aria-label="Search bands"
                   className="h-10 w-[260px] rounded-full border border-border bg-card pl-9 pr-4 text-sm text-card-foreground placeholder:text-muted-foreground focus:border-primary/40 focus:outline-none"
                 />
               </div>
-              <button className="flex h-10 items-center gap-2 rounded-full bg-gradient-brand px-4 text-sm font-semibold text-primary-foreground shadow-card">
+              <button onClick={() => setIsModalOpen(true)} className="flex h-10 items-center gap-2 rounded-full bg-gradient-brand px-4 text-sm font-semibold text-primary-foreground shadow-card hover:opacity-90">
                 <Plus className="size-4" /> New Band
               </button>
             </div>
+          </div>
 
-            <div className="mt-4 flex flex-wrap items-center gap-2.5">
-              {["All Bands", "Today", "This Week", "This Month"].map(
-                (tab, i) => (
-                  <button
-                    key={tab}
-                    className={
-                      i === 0
-                        ? "rounded-xl bg-gradient-brand px-4 py-2 text-sm font-semibold text-primary-foreground shadow-card"
-                        : "rounded-xl border border-border px-4 py-2 text-sm font-medium text-card-foreground transition-colors hover:bg-muted"
-                    }
-                  >
-                    {tab}
-                  </button>
-                ),
-              )}
-              <button className="ml-auto flex items-center gap-2 rounded-xl border border-border px-4 py-2 text-sm font-medium text-card-foreground">
-                <Filter className="size-4 text-primary" /> Filters
-                <ChevronDown className="size-4 text-muted-foreground" />
-              </button>
-            </div>
+          <div className="mt-4 flex flex-wrap items-center gap-2.5">
+            {["All Bands", "Today", "Active", "This Month"].map(
+              (tab, i) => (
+                <button
+                  key={tab}
+                  onClick={() => setActiveTab(tab)}
+                  className={
+                    activeTab === tab
+                      ? "rounded-xl bg-gradient-brand px-4 py-2 text-sm font-semibold text-primary-foreground shadow-card"
+                      : "rounded-xl border border-border px-4 py-2 text-sm font-medium text-card-foreground transition-colors hover:bg-muted"
+                  }
+                >
+                  {tab}
+                </button>
+              ),
+            )}
+            <button className="ml-auto flex items-center gap-2 rounded-xl border border-border px-4 py-2 text-sm font-medium text-card-foreground hover:bg-muted">
+              <Filter className="size-4 text-primary" /> Filters
+              <ChevronDown className="size-4 text-muted-foreground" />
+            </button>
+          </div>
 
-            <div className="mt-4 overflow-x-auto rounded-xl border border-border">
-              <table className="w-full min-w-[800px] border-collapse text-left">
-                <thead>
-                  <tr className="bg-muted/60">
-                    {[
-                      "Band ID",
-                      "Customer",
-                      "Band Type",
-                      "Rides Allowed",
-                      "Rides Used",
-                      "Date & Time",
-                      "Status",
-                      "Action",
-                    ].map((h) => (
-                      <th
-                        key={h}
-                        className={`whitespace-nowrap px-3 py-3 text-[13px] font-semibold text-muted-foreground ${
-                          h === "Rides Allowed" || h === "Rides Used" ? "text-center" : ""
-                        }`}
-                      >
-                        {h}
-                      </th>
-                    ))}
+          <div className="mt-4 overflow-x-auto rounded-xl border border-border">
+            <table className="w-full min-w-[800px] border-collapse text-left">
+              <thead>
+                <tr className="bg-muted/60">
+                  {[
+                    "Band ID",
+                    "Customer",
+                    "Band Type",
+                    "Rides Allowed",
+                    "Rides Used",
+                    "Date & Time",
+                    "Status",
+                    "Action",
+                  ].map((h) => (
+                    <th
+                      key={h}
+                      className={`whitespace-nowrap px-3 py-3 text-[13px] font-semibold text-muted-foreground ${
+                        h === "Rides Allowed" || h === "Rides Used" ? "text-center" : ""
+                      }`}
+                    >
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {filteredData.length === 0 ? (
+                  <tr>
+                    <td colSpan={8} className="text-center py-8 text-muted-foreground">
+                      No bands found matching your criteria.
+                    </td>
                   </tr>
-                </thead>
-                <tbody>
-                  {bandsData.map((t) => (
+                ) : (
+                  filteredData.map((t) => (
                     <tr key={t.id} className="border-t border-border">
                       <td className="whitespace-nowrap px-3 py-4 text-sm font-semibold text-primary">
                         {t.id}
@@ -404,223 +450,182 @@ function BandsPage() {
                         </button>
                       </td>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-              <p className="text-sm text-muted-foreground">
-                Showing 1 to 5 of 25 entries
-              </p>
-              <nav className="flex items-center gap-2" aria-label="Pagination">
-                <button
-                  aria-label="Previous page"
-                  className="flex size-9 items-center justify-center rounded-lg border border-border text-muted-foreground"
-                >
-                  <ChevronLeft className="size-4" />
-                </button>
-                {["1", "2", "3", "...", "5"].map((p, i) => (
-                  <button
-                    key={p}
-                    className={
-                      i === 0
-                        ? "size-9 rounded-lg bg-gradient-brand text-sm font-semibold text-primary-foreground"
-                        : "size-9 rounded-lg border border-border text-sm font-medium text-card-foreground transition-colors hover:bg-muted"
-                    }
-                  >
-                    {p}
-                  </button>
+        {/* Lower Charts Section */}
+        <div className="grid gap-5 lg:grid-cols-3">
+          {/* Band Usage Overview (Donut + Legend) */}
+          <section className="rounded-2xl border border-border bg-card p-5 shadow-card flex flex-col">
+            <h3 className="text-sm font-bold text-card-foreground">
+              Band Usage Overview
+            </h3>
+            <div className="mt-4 flex-1 flex items-center justify-between">
+              <div className="w-[100px] h-[100px] shrink-0">
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={bandUsageData}
+                      innerRadius={30}
+                      outerRadius={45}
+                      paddingAngle={5}
+                      dataKey="value"
+                      stroke="none"
+                    >
+                      {bandUsageData.map((entry, index) => (
+                        <Cell key={`cell-${index}`} fill={entry.color} />
+                      ))}
+                    </Pie>
+                    <Tooltip />
+                  </PieChart>
+                </ResponsiveContainer>
+              </div>
+              <div className="space-y-2 flex-1 ml-4">
+                {bandUsageData.map((r) => (
+                  <div key={r.name} className="flex justify-between items-center text-xs">
+                    <div className="flex items-center gap-1.5">
+                      <span
+                        className="size-2 rounded-sm shrink-0"
+                        style={{ backgroundColor: r.color }}
+                      />
+                      <span className="text-muted-foreground">{r.name}</span>
+                    </div>
+                    <div className="flex gap-2">
+                      <span className="font-semibold text-card-foreground">
+                        {r.value}
+                      </span>
+                      <span className="text-muted-foreground w-8 text-right">
+                        ({r.percentage})
+                      </span>
+                    </div>
+                  </div>
                 ))}
-                <button
-                  aria-label="Next page"
-                  className="flex size-9 items-center justify-center rounded-lg border border-border text-muted-foreground"
-                >
-                  <ChevronRight className="size-4" />
-                </button>
-              </nav>
+              </div>
             </div>
           </section>
 
-          {/* Lower Charts Section */}
-          <div className="grid gap-5 lg:grid-cols-3">
-            {/* Band Usage Overview (Donut + Legend) */}
-            <section className="rounded-2xl border border-border bg-card p-5 shadow-card flex flex-col">
-              <h3 className="text-sm font-bold text-card-foreground">
-                Band Usage Overview
-              </h3>
-              <div className="mt-4 flex-1 flex items-center justify-between">
-                <div className="w-[100px] h-[100px] shrink-0">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
-                      <Pie
-                        data={bandUsageData}
-                        innerRadius={30}
-                        outerRadius={45}
-                        paddingAngle={5}
-                        dataKey="value"
-                        stroke="none"
-                      >
-                        {bandUsageData.map((entry, index) => (
-                          <Cell key={`cell-${index}`} fill={entry.color} />
-                        ))}
-                      </Pie>
-                      <Tooltip />
-                    </PieChart>
-                  </ResponsiveContainer>
+          {/* Top Rides with Band Usage */}
+          <section className="rounded-2xl border border-border bg-card p-5 shadow-card flex flex-col">
+            <h3 className="text-sm font-bold text-card-foreground">
+              Top Rides with Band Usage (This Week)
+            </h3>
+            <div className="mt-4 flex-1 flex flex-col justify-between">
+              {topRidesBandData.map((ride, index) => (
+                <div key={ride.name} className="flex items-center justify-between text-[11px] gap-2">
+                  <span className="w-24 shrink-0 text-muted-foreground truncate">
+                    {index + 1}. {ride.name}
+                  </span>
+                  <div className="flex-1 h-1.5 bg-muted rounded-full overflow-hidden">
+                    <div
+                      className="h-full bg-primary rounded-full"
+                      style={{ width: `${(ride.value / ride.max) * 100}%` }}
+                    />
+                  </div>
+                  <span className="w-8 shrink-0 text-right font-semibold text-card-foreground">
+                    {ride.value}
+                  </span>
                 </div>
-                <div className="space-y-2 flex-1 ml-4">
-                  {bandUsageData.map((r) => (
-                    <div key={r.name} className="flex justify-between items-center text-xs">
-                      <div className="flex items-center gap-1.5">
-                        <span
-                          className="size-2 rounded-sm shrink-0"
-                          style={{ backgroundColor: r.color }}
-                        />
-                        <span className="text-muted-foreground">{r.name}</span>
-                      </div>
-                      <div className="flex gap-2">
-                        <span className="font-semibold text-card-foreground">
-                          {r.value}
-                        </span>
-                        <span className="text-muted-foreground w-8 text-right">
-                          ({r.percentage})
-                        </span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </section>
+              ))}
+            </div>
+          </section>
 
-            {/* Top Rides with Band Usage */}
-            <section className="rounded-2xl border border-border bg-card p-5 shadow-card flex flex-col">
+          {/* Bands Sold Over Time & Recent Activities */}
+          <section className="flex gap-4">
+            <div className="rounded-2xl border border-border bg-card p-4 shadow-card flex-1 flex flex-col">
               <h3 className="text-sm font-bold text-card-foreground">
-                Top Rides with Band Usage (This Week)
+                Bands Sold Over Time
               </h3>
-              <div className="mt-4 flex-1 flex flex-col justify-between">
-                {topRidesBandData.map((ride, index) => (
-                  <div key={ride.name} className="flex items-center justify-between text-[11px] gap-2">
-                    <span className="w-24 shrink-0 text-muted-foreground truncate">
-                      {index + 1}. {ride.name}
-                    </span>
-                    <div className="flex-1 h-1.5 bg-muted rounded-full overflow-hidden">
-                      <div
-                        className="h-full bg-primary rounded-full"
-                        style={{ width: `${(ride.value / ride.max) * 100}%` }}
-                      />
-                    </div>
-                    <span className="w-8 shrink-0 text-right font-semibold text-card-foreground">
-                      {ride.value}
-                    </span>
-                  </div>
-                ))}
+              <div className="mt-auto h-[90px] w-full pt-4">
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart data={soldOverTimeData} margin={{ top: 5, right: 10, left: 10, bottom: 0 }}>
+                    <XAxis
+                      dataKey="name"
+                      axisLine={false}
+                      tickLine={false}
+                      tick={{ fontSize: 9, fill: "var(--color-muted-foreground)" }}
+                      dy={5}
+                    />
+                    <Tooltip />
+                    <Line
+                      type="linear"
+                      dataKey="sold"
+                      stroke="var(--color-primary)"
+                      strokeWidth={2}
+                      dot={{ r: 3, fill: "var(--color-background)", stroke: "var(--color-primary)", strokeWidth: 2 }}
+                    />
+                  </LineChart>
+                </ResponsiveContainer>
               </div>
-            </section>
-
-            {/* Bands Sold Over Time & Recent Activities */}
-            <section className="flex gap-4">
-              <div className="rounded-2xl border border-border bg-card p-4 shadow-card flex-1 flex flex-col">
-                <h3 className="text-sm font-bold text-card-foreground">
-                  Bands Sold Over Time
-                </h3>
-                <div className="mt-auto h-[90px] w-full pt-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={soldOverTimeData} margin={{ top: 5, right: 10, left: 10, bottom: 0 }}>
-                      <XAxis
-                        dataKey="name"
-                        axisLine={false}
-                        tickLine={false}
-                        tick={{ fontSize: 9, fill: "var(--color-muted-foreground)" }}
-                        dy={5}
-                      />
-                      <Tooltip />
-                      <Line
-                        type="linear"
-                        dataKey="sold"
-                        stroke="var(--color-primary)"
-                        strokeWidth={2}
-                        dot={{ r: 3, fill: "var(--color-background)", stroke: "var(--color-primary)", strokeWidth: 2 }}
-                      />
-                    </LineChart>
-                  </ResponsiveContainer>
+            </div>
+            
+            <div className="rounded-2xl border border-border bg-card p-4 shadow-card w-[180px] flex flex-col">
+              <h3 className="text-sm font-bold text-card-foreground">
+                Recent Activities
+              </h3>
+              <div className="mt-3 space-y-3 flex-1">
+                <div className="flex justify-between items-center text-[10px]">
+                  <div className="flex items-center gap-1.5 text-primary">
+                    <span className="size-1.5 rounded-full bg-primary" />
+                    <span className="font-semibold">BND-006</span> gen
+                  </div>
+                  <span className="text-muted-foreground">12:15 PM</span>
+                </div>
+                <div className="flex justify-between items-center text-[10px]">
+                  <div className="flex items-center gap-1.5 text-primary">
+                    <span className="size-1.5 rounded-full bg-primary" />
+                    <span className="font-semibold">BND-007</span> comp
+                  </div>
+                  <span className="text-muted-foreground">12:10 PM</span>
                 </div>
               </div>
-              
-              <div className="rounded-2xl border border-border bg-card p-4 shadow-card w-[180px] flex flex-col">
-                <h3 className="text-sm font-bold text-card-foreground">
-                  Recent Activities
-                </h3>
-                <div className="mt-3 space-y-3 flex-1">
-                  <div className="flex justify-between items-center text-[10px]">
-                    <div className="flex items-center gap-1.5 text-primary">
-                      <span className="size-1.5 rounded-full bg-primary" />
-                      <span className="font-semibold">BND-250817-006</span> generated
-                    </div>
-                    <span className="text-muted-foreground">12:15 PM</span>
-                  </div>
-                  <div className="flex justify-between items-center text-[10px]">
-                    <div className="flex items-center gap-1.5 text-primary">
-                      <span className="size-1.5 rounded-full bg-primary" />
-                      <span className="font-semibold">BND-250817-007</span> completed
-                    </div>
-                    <span className="text-muted-foreground">12:10 PM</span>
-                  </div>
-                  <div className="flex justify-between items-center text-[10px]">
-                    <div className="flex items-center gap-1.5 text-primary">
-                      <span className="size-1.5 rounded-full bg-primary" />
-                      <span className="font-semibold">BND-250817-008</span> generated
-                    </div>
-                    <span className="text-muted-foreground">12:05 PM</span>
-                  </div>
-                </div>
-              </div>
-            </section>
-          </div>
+            </div>
+          </section>
         </div>
+      </div>
 
-        {/* Right rail */}
-        <aside className="space-y-5">
-          <section className="rounded-2xl border border-border bg-card p-5 shadow-card">
-            <div className="flex items-start justify-between">
-              <div>
-                <h2 className="text-xl font-bold tracking-tight text-card-foreground">
-                  Create New Band
-                </h2>
+      {/* Modal */}
+      {isModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm px-4">
+          <div className="w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-2xl animate-in fade-in zoom-in-95 duration-200">
+            <div className="flex items-start justify-between mb-6">
+              <div className="flex items-center gap-3">
+                <span className="flex size-10 items-center justify-center rounded-xl bg-warning-soft">
+                  <Ticket className="size-5 text-warning" style={{ transform: "rotate(45deg)" }} />
+                </span>
+                <div>
+                  <h2 className="text-xl font-bold tracking-tight text-card-foreground">
+                    Create New Band
+                  </h2>
+                </div>
               </div>
-              <span className="flex size-10 items-center justify-center rounded-xl bg-warning-soft">
-                <Ticket className="size-5 text-warning" style={{ transform: "rotate(45deg)" }} />
-              </span>
+              <button onClick={() => setIsModalOpen(false)} className="p-2 text-muted-foreground hover:bg-muted rounded-full transition-colors">
+                <X className="size-5" />
+              </button>
             </div>
 
-            <div className="mt-5 space-y-4">
+            <div className="space-y-4">
               <div>
-                <label
-                  className="text-sm font-semibold text-card-foreground"
-                  htmlFor="cust-search"
-                >
-                  Customer
-                </label>
+                <label className="text-sm font-semibold text-card-foreground">Customer</label>
                 <div className="relative mt-2">
                   <input
-                    id="cust-search"
-                    placeholder="Search customer by name or phone..."
-                    className="h-11 w-full rounded-xl border border-border bg-card px-3 pr-9 text-sm text-card-foreground placeholder:text-muted-foreground focus:border-primary/40 focus:outline-none"
+                    value={formName}
+                    onChange={e => setFormName(e.target.value)}
+                    placeholder="Customer name (Optional)"
+                    className="h-11 w-full rounded-xl border border-border bg-card px-3 pr-9 text-sm text-card-foreground focus:border-primary/40 focus:outline-none"
                   />
-                  <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
                 </div>
               </div>
 
               <div>
-                <label
-                  className="text-sm font-semibold text-card-foreground"
-                  htmlFor="band-type-select"
-                >
-                  Band Type
-                </label>
+                <label className="text-sm font-semibold text-card-foreground">Band Type</label>
                 <div className="relative mt-2">
-                  <select
-                    id="band-type-select"
+                  <select 
+                    value={formBandType}
+                    onChange={e => setFormBandType(e.target.value)}
                     className="h-11 w-full appearance-none rounded-xl border border-border bg-card px-3 pr-9 text-sm font-medium text-card-foreground focus:border-primary/40 focus:outline-none"
                   >
                     <option>Standard Band (10 Rides)</option>
@@ -637,91 +642,51 @@ function BandsPage() {
                 </p>
               </div>
 
-              <div className="flex items-center gap-4">
-                <div className="flex-1">
-                  <label className="text-sm font-semibold text-card-foreground">
-                    Number of Bands
-                  </label>
-                  <div className="mt-2 flex items-center overflow-hidden rounded-xl border border-border">
-                    <button
-                      aria-label="Decrease bands"
-                      className="flex size-11 items-center justify-center border-r border-border text-muted-foreground hover:bg-muted"
-                    >
-                      <Minus className="size-4" />
-                    </button>
-                    <span className="flex-1 text-center text-base font-semibold text-card-foreground">
-                      1
-                    </span>
-                    <button
-                      aria-label="Increase bands"
-                      className="flex size-11 items-center justify-center border-l border-border text-muted-foreground hover:bg-muted"
-                    >
-                      <Plus className="size-4" />
-                    </button>
-                  </div>
+              <div>
+                <label className="text-sm font-semibold text-card-foreground">Number of Bands</label>
+                <div className="mt-2 flex items-center overflow-hidden rounded-xl border border-border">
+                  <button onClick={() => setFormQty(Math.max(1, formQty - 1))} className="flex size-11 items-center justify-center border-r border-border text-muted-foreground hover:bg-muted">
+                    <Minus className="size-4" />
+                  </button>
+                  <span className="flex-1 text-center text-base font-semibold text-card-foreground">
+                    {formQty}
+                  </span>
+                  <button onClick={() => setFormQty(formQty + 1)} className="flex size-11 items-center justify-center border-l border-border text-muted-foreground hover:bg-muted">
+                    <Plus className="size-4" />
+                  </button>
                 </div>
-              </div>
-              
-              <div className="flex items-center justify-between">
-                 <span className="text-sm font-semibold text-card-foreground">
-                  Price per Band
-                 </span>
-                 <span className="text-sm font-semibold text-card-foreground">
-                  Rs. 150
-                 </span>
-              </div>
-
-              <div className="flex items-center justify-between pt-1">
-                <span className="text-sm font-semibold text-card-foreground">
-                  Total Amount
-                </span>
-                <span className="text-xl font-extrabold text-primary">
-                  Rs. 150
-                </span>
               </div>
 
               <div>
-                <span className="text-[13px] font-semibold text-card-foreground">
-                  Payment Method
-                </span>
+                <span className="text-[13px] font-semibold text-card-foreground">Payment Method</span>
                 <div className="mt-2 grid grid-cols-4 gap-2">
-                  <button className="rounded-lg border border-success/40 bg-success-soft/60 py-2 text-xs font-semibold text-success">
-                    Cash
-                  </button>
-                  <button className="rounded-lg border border-primary/30 bg-violet-soft py-2 text-xs font-semibold text-primary">
-                    JazzCash
-                  </button>
-                  <button className="rounded-lg border border-success/40 bg-success-soft/60 py-2 text-xs font-semibold text-success">
-                    Easypaisa
-                  </button>
-                  <button className="flex items-center justify-center gap-1 rounded-lg border border-info/40 bg-info-soft/60 py-2 text-[11px] font-semibold text-info">
+                  <button className="rounded-lg border border-success/40 bg-success-soft/60 py-2 text-xs font-semibold text-success ring-1 ring-success/30">Cash</button>
+                  <button className="rounded-lg border border-border bg-card py-2 text-xs font-semibold text-muted-foreground">JazzCash</button>
+                  <button className="rounded-lg border border-border bg-card py-2 text-xs font-semibold text-muted-foreground">Easypaisa</button>
+                  <button className="flex items-center justify-center gap-1 rounded-lg border border-border bg-card py-2 text-[11px] font-semibold text-muted-foreground">
                     Bank
                   </button>
                 </div>
               </div>
 
-              <button className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-brand text-base font-semibold text-primary-foreground shadow-card mt-2">
-                Generate Band
+              <div className="flex items-center justify-between pt-3 border-t border-border">
+                <span className="text-sm font-semibold text-card-foreground">Total Amount</span>
+                <span className="text-xl font-extrabold text-primary">Rs. {formQty * 150}</span>
+              </div>
+
+              <button 
+                onClick={handleGenerate}
+                disabled={isGenerating}
+                className={`flex h-12 w-full items-center justify-center gap-2 rounded-xl text-base font-semibold shadow-card transition-all ${
+                  isGenerating ? "bg-success text-white" : "bg-gradient-brand text-primary-foreground hover:opacity-90"
+                }`}
+              >
+                {isGenerating ? <><Check className="size-5" /> Generated!</> : <><Ticket className="size-5" style={{ transform: "rotate(45deg)" }} /> Generate Band</>}
               </button>
             </div>
-          </section>
-
-          <section className="relative overflow-hidden rounded-2xl bg-brand-deep">
-            <div className="absolute inset-0 bg-gradient-to-r from-brand-deep via-brand-deep/70 to-transparent" />
-            <div className="relative p-6 flex flex-col justify-center gap-2 min-h-[160px] border border-primary/20 rounded-2xl bg-gradient-to-br from-brand-deep to-primary/20">
-               <h3 className="text-xl font-extrabold text-primary-foreground leading-tight">
-                 Unlimited Fun!<br />10 Rides
-               </h3>
-               <p className="text-xs text-sidebar-foreground/80 leading-relaxed max-w-[70%]">
-                 on Any Attraction
-               </p>
-               <div className="absolute right-2 bottom-4 rotate-[-15deg] opacity-80">
-                  <Ticket className="size-16 text-warning" strokeWidth={1} style={{ filter: 'drop-shadow(0 0 8px var(--color-warning))' }} />
-               </div>
-            </div>
-          </section>
-        </aside>
-      </div>
+          </div>
+        </div>
+      )}
     </DashboardLayout>
   );
 }
