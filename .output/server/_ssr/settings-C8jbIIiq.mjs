@@ -1,8 +1,8 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { n as require_jsx_runtime, r as require_react } from "../_libs/react+tanstack__react-query.mjs";
 import { P as Coins, V as Check, b as Plus, c as Trash2, g as Save, l as Ticket, m as Settings, n as Wallet } from "../_libs/lucide-react.mjs";
-import { t as DashboardLayout } from "./DashboardLayout-voSEHVxs.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/settings-Nrp4J6T6.js
+import { t as DashboardLayout } from "./DashboardLayout-Mv5CwIa6.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/settings-C8jbIIiq.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var defaultProducts = {
@@ -187,22 +187,22 @@ function SettingsPage() {
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "space-y-4 flex-1",
 						children: [products[activeTab].map((product) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex flex-col sm:flex-row items-center gap-4 p-4 rounded-2xl border border-border bg-background/50 relative group",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex-1 w-full",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-										className: "text-[11px] font-bold text-muted-foreground uppercase tracking-wider mb-1 block",
-										children: "Name / Title"
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-										type: "text",
-										value: product.name,
-										onChange: (e) => updateProduct(activeTab, product.id, "name", e.target.value),
-										className: "h-11 w-full rounded-xl border border-border bg-card px-4 text-sm font-bold text-card-foreground focus:border-primary/50 focus:outline-none"
-									})]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "w-full sm:w-[200px]",
+							className: "flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 rounded-2xl border border-border bg-background/50 relative group",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex-1 w-full",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+									className: "text-[11px] font-bold text-muted-foreground uppercase tracking-wider mb-1 block",
+									children: "Name / Title"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+									type: "text",
+									value: product.name,
+									onChange: (e) => updateProduct(activeTab, product.id, "name", e.target.value),
+									className: "h-11 w-full rounded-xl border border-border bg-card px-4 text-sm font-bold text-card-foreground focus:border-primary/50 focus:outline-none"
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "w-full sm:w-[260px] flex items-end gap-3",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex-1",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
 										className: "text-[11px] font-bold text-muted-foreground uppercase tracking-wider mb-1 block",
 										children: "Price"
@@ -218,17 +218,16 @@ function SettingsPage() {
 											className: "h-11 w-full rounded-xl border border-border bg-card pl-9 pr-4 text-sm font-bold text-card-foreground focus:border-primary/50 focus:outline-none"
 										})]
 									})]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "w-full sm:w-auto pt-5",
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "shrink-0 sm:pb-0",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 										onClick: () => removeProduct(activeTab, product.id),
 										className: "flex h-11 w-11 items-center justify-center rounded-xl border border-red-500/20 bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white transition-colors",
 										title: "Remove",
 										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "size-4" })
 									})
-								})
-							]
+								})]
+							})]
 						}, product.id)), products[activeTab].length === 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex flex-col items-center justify-center h-40 text-muted-foreground border-2 border-dashed border-border rounded-2xl",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {

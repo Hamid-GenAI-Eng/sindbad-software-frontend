@@ -1,8 +1,9 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { n as require_jsx_runtime, r as require_react } from "../_libs/react+tanstack__react-query.mjs";
+import { g as Link } from "../_libs/@tanstack/react-router+[...].mjs";
 import { A as Funnel, B as ChevronDown, U as Calendar, d as Store, h as Search, v as Receipt } from "../_libs/lucide-react.mjs";
-import { t as DashboardLayout } from "./DashboardLayout-voSEHVxs.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/manage-invoices-dfuEvn00.js
+import { t as DashboardLayout } from "./DashboardLayout-Mv5CwIa6.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/manage-invoices-j17WWfCi.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 function ManageInvoicesPage() {
@@ -68,58 +69,73 @@ function ManageInvoicesPage() {
 		Bank: "border-info/30 bg-info-soft/70 text-info"
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DashboardLayout, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "flex h-[calc(100vh-2rem)] flex-col gap-6 px-4 py-4 md:px-6",
+		className: "flex flex-col gap-6 p-4 md:px-6 h-full min-h-0",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
-			className: "flex items-center justify-between shrink-0",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "flex items-center gap-4",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "flex size-12 items-center justify-center rounded-xl bg-gradient-brand shadow-card",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Receipt, { className: "size-6 text-white" })
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
-					className: "text-2xl font-extrabold tracking-tight text-card-foreground",
-					children: "Manage Invoices"
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "text-sm text-muted-foreground",
-					children: "View past POS transactions organized by date."
-				})] })]
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "flex items-center gap-3",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "relative",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-						type: "search",
-						value: searchQuery,
-						onChange: (e) => setSearchQuery(e.target.value),
-						placeholder: "Search Invoice ID...",
-						className: "h-10 w-[240px] rounded-xl border border-border bg-card pl-9 pr-4 text-sm text-card-foreground placeholder:text-muted-foreground focus:border-primary/40 focus:outline-none"
+			className: "flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center gap-4",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "flex size-12 items-center justify-center rounded-xl bg-gradient-brand shadow-card",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Receipt, { className: "size-6 text-white" })
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+						className: "text-2xl font-extrabold tracking-tight text-card-foreground",
+						children: "Manage Invoices"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-sm text-muted-foreground",
+						children: "View past POS transactions organized by date."
+					})] })]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center bg-card rounded-xl p-1 border border-border shadow-sm w-full sm:w-auto",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+						to: "/pos",
+						className: "flex-1 sm:flex-none text-center px-4 py-2 rounded-lg text-muted-foreground hover:text-card-foreground font-semibold text-sm transition-colors",
+						children: "New Invoice"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+						to: "/manage-invoices",
+						className: "flex-1 sm:flex-none text-center px-4 py-2 rounded-lg bg-primary text-primary-foreground font-semibold text-sm shadow-card",
+						children: "Manage Invoices"
 					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "relative group",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-						className: "flex h-10 items-center gap-2 rounded-xl border border-border bg-card px-4 text-sm font-medium text-card-foreground hover:bg-muted transition-colors",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Funnel, { className: "size-4" }),
-							filterMethod,
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronDown, { className: "size-4 text-muted-foreground" })
-						]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "absolute right-0 top-full mt-1 hidden w-32 flex-col rounded-xl border border-border bg-card p-1 shadow-xl group-hover:flex z-50",
-						children: [
-							"All",
-							"Cash",
-							"Easypaisa",
-							"Bank"
-						].map((m) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							onClick: () => setFilterMethod(m),
-							className: "rounded-lg px-3 py-2 text-left text-sm font-medium hover:bg-muted",
-							children: m
-						}, m))
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex flex-wrap items-center gap-3 w-full sm:w-auto",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "relative flex-1 sm:flex-none",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+							type: "search",
+							value: searchQuery,
+							onChange: (e) => setSearchQuery(e.target.value),
+							placeholder: "Search Invoice ID...",
+							className: "h-10 w-full sm:w-[240px] rounded-xl border border-border bg-card pl-9 pr-4 text-sm text-card-foreground placeholder:text-muted-foreground focus:border-primary/40 focus:outline-none"
+						})]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "relative group",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							className: "flex h-10 items-center gap-2 rounded-xl border border-border bg-card px-4 text-sm font-medium text-card-foreground hover:bg-muted transition-colors",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Funnel, { className: "size-4" }),
+								filterMethod,
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronDown, { className: "size-4 text-muted-foreground" })
+							]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "absolute right-0 top-full mt-1 hidden w-32 flex-col rounded-xl border border-border bg-card p-1 shadow-xl group-hover:flex z-50",
+							children: [
+								"All",
+								"Cash",
+								"Easypaisa",
+								"Bank"
+							].map((m) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								onClick: () => setFilterMethod(m),
+								className: "rounded-lg px-3 py-2 text-left text-sm font-medium hover:bg-muted",
+								children: m
+							}, m))
+						})]
 					})]
-				})]
-			})]
+				})
+			]
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-			className: "flex-1 overflow-y-auto min-h-0 bg-card rounded-2xl border border-border shadow-card p-5",
+			className: "flex-1 overflow-y-auto min-h-0 bg-card rounded-2xl border border-border shadow-card p-4 sm:p-5",
 			children: Object.keys(groupedInvoices).length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "h-full flex flex-col items-center justify-center text-muted-foreground space-y-4",
 				children: [

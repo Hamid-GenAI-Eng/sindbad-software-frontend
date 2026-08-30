@@ -1,10 +1,10 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { n as require_jsx_runtime, r as require_react } from "../_libs/react+tanstack__react-query.mjs";
 import { A as Funnel, B as ChevronDown, K as Banknote, U as Calendar, V as Check, W as CalendarDays, a as TrendingUp, b as Plus, h as Search, n as Wallet, o as TrendingDown, t as X } from "../_libs/lucide-react.mjs";
-import { t as DashboardLayout } from "./DashboardLayout-voSEHVxs.mjs";
+import { t as DashboardLayout } from "./DashboardLayout-Mv5CwIa6.mjs";
 import { t as hero_park_default } from "./hero-park-Chy-GJ9K.mjs";
 import { a as YAxis, c as Line, d as Pie, f as Cell, i as LineChart, m as Tooltip, n as PieChart, o as XAxis, p as ResponsiveContainer } from "../_libs/recharts+[...].mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/expenses-CiZwgppG.js
+//#region node_modules/.nitro/vite/services/ssr/assets/expenses-Cm0rN3nZ.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var toneStyles = {
@@ -346,20 +346,20 @@ function ExpensesPage() {
 									children: "All Expenses"
 								})]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center gap-3",
+								className: "flex flex-wrap items-center gap-3 w-full sm:w-auto",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "relative",
+									className: "relative flex-1 sm:flex-none",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 										type: "search",
 										value: searchQuery,
 										onChange: (e) => setSearchQuery(e.target.value),
 										placeholder: "Search name or category...",
 										"aria-label": "Search expenses",
-										className: "h-10 w-[300px] rounded-full border border-border bg-card pl-9 pr-4 text-sm text-card-foreground placeholder:text-muted-foreground focus:border-primary/40 focus:outline-none"
+										className: "h-10 w-full sm:w-[300px] rounded-full border border-border bg-card pl-9 pr-4 text-sm text-card-foreground placeholder:text-muted-foreground focus:border-primary/40 focus:outline-none"
 									})]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									onClick: () => setIsModalOpen(true),
-									className: "flex h-10 items-center gap-2 rounded-full bg-gradient-brand px-4 text-sm font-semibold text-primary-foreground shadow-card hover:opacity-90",
+									className: "flex h-10 shrink-0 items-center gap-2 rounded-full bg-gradient-brand px-4 text-sm font-semibold text-primary-foreground shadow-card hover:opacity-90",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "size-4" }), " Add Expense"]
 								})]
 							})]

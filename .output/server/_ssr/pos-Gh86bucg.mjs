@@ -1,9 +1,10 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { n as require_jsx_runtime, r as require_react } from "../_libs/react+tanstack__react-query.mjs";
+import { g as Link } from "../_libs/@tanstack/react-router+[...].mjs";
 import { D as Landmark, P as Coins, S as Minus, V as Check, b as Plus, c as Trash2, d as Store, l as Ticket, n as Wallet, x as Percent } from "../_libs/lucide-react.mjs";
-import { t as DashboardLayout } from "./DashboardLayout-voSEHVxs.mjs";
+import { t as DashboardLayout } from "./DashboardLayout-Mv5CwIa6.mjs";
 import { t as ThermalReceipt } from "./ThermalReceipt-mggOtGW0.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/pos-D44ADgmR.js
+//#region node_modules/.nitro/vite/services/ssr/assets/pos-Gh86bucg.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var pos_beep_default = "/assets/pos-beep-CaV-tMIk.wav";
@@ -198,19 +199,33 @@ function PosPage() {
 		}
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DashboardLayout, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ThermalReceipt, { data: printData }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "flex h-[calc(100vh-2rem)] flex-col gap-6 px-4 py-4 md:px-6 print:hidden",
+		className: "flex flex-col gap-6 p-4 md:px-6 h-full print:hidden min-h-0",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
-			className: "flex items-center gap-4 shrink-0",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "flex size-12 items-center justify-center rounded-xl bg-gradient-brand shadow-card",
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Store, { className: "size-6 text-white" })
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
-				className: "text-2xl font-extrabold tracking-tight text-card-foreground",
-				children: "Point of Sale"
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: "text-sm text-muted-foreground",
-				children: "Build an invoice by adding items to the cart."
-			})] })]
+			className: "flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex items-center gap-4",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "flex size-12 items-center justify-center rounded-xl bg-gradient-brand shadow-card",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Store, { className: "size-6 text-white" })
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+					className: "text-2xl font-extrabold tracking-tight text-card-foreground",
+					children: "Point of Sale"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "text-sm text-muted-foreground",
+					children: "Build an invoice by adding items to the cart."
+				})] })]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex items-center bg-card rounded-xl p-1 border border-border shadow-sm w-full sm:w-auto",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+					to: "/pos",
+					className: "flex-1 sm:flex-none text-center px-4 py-2 rounded-lg bg-primary text-primary-foreground font-semibold text-sm shadow-card",
+					children: "New Invoice"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+					to: "/manage-invoices",
+					className: "flex-1 sm:flex-none text-center px-4 py-2 rounded-lg text-muted-foreground hover:text-card-foreground font-semibold text-sm transition-colors",
+					children: "Manage Invoices"
+				})]
+			})]
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "flex flex-col lg:flex-row gap-6 flex-1 min-h-0",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -228,7 +243,7 @@ function PosPage() {
 							className: "text-sm font-semibold text-muted-foreground mb-3 flex items-center gap-2",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Ticket, { className: "size-4" }), " Tickets"]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "grid grid-cols-2 xl:grid-cols-3 gap-3",
+							className: "grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3",
 							children: products.filter((p) => p.category === "Ticket").map((product) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								onClick: () => addToCart(product),
 								className: "flex flex-col items-start p-4 rounded-xl border border-primary/20 bg-primary-soft/30 hover:bg-primary-soft transition-colors text-left",
@@ -278,7 +293,7 @@ function PosPage() {
 					]
 				})]
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "w-full lg:w-[400px] xl:w-[480px] flex flex-col min-h-0 bg-card rounded-2xl border border-border shadow-2xl overflow-hidden shrink-0",
+				className: "w-full lg:w-[400px] xl:w-[460px] flex flex-col min-h-[500px] lg:min-h-0 bg-card rounded-2xl border border-border shadow-card overflow-hidden shrink-0",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: "p-5 border-b border-border bg-muted/30",

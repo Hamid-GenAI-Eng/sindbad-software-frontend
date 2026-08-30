@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import { Ticket, Coins, Wallet, Landmark, Plus, Minus, Trash2, Check, Store, Percent } from "lucide-react";
 import { useState, useEffect } from "react";
+import { Link } from "@tanstack/react-router";
 import customBeep from "@/assets/pos-beep.wav";
 import { ThermalReceipt, ReceiptData } from "@/components/ThermalReceipt";
 
@@ -179,17 +180,27 @@ function PosPage() {
     <DashboardLayout>
       <ThermalReceipt data={printData} />
       <div className="flex flex-col gap-6 p-4 md:px-6 h-full print:hidden min-h-0">
-        <header className="flex items-center gap-4 shrink-0">
-          <div className="flex size-12 items-center justify-center rounded-xl bg-gradient-brand shadow-card">
-            <Store className="size-6 text-white" />
+        <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0">
+          <div className="flex items-center gap-4">
+            <div className="flex size-12 items-center justify-center rounded-xl bg-gradient-brand shadow-card">
+              <Store className="size-6 text-white" />
+            </div>
+            <div>
+              <h1 className="text-2xl font-extrabold tracking-tight text-card-foreground">
+                Point of Sale
+              </h1>
+              <p className="text-sm text-muted-foreground">
+                Build an invoice by adding items to the cart.
+              </p>
+            </div>
           </div>
-          <div>
-            <h1 className="text-2xl font-extrabold tracking-tight text-card-foreground">
-              Point of Sale
-            </h1>
-            <p className="text-sm text-muted-foreground">
-              Build an invoice by adding items to the cart.
-            </p>
+          <div className="flex items-center bg-card rounded-xl p-1 border border-border shadow-sm w-full sm:w-auto">
+            <Link to="/pos" className="flex-1 sm:flex-none text-center px-4 py-2 rounded-lg bg-primary text-primary-foreground font-semibold text-sm shadow-card">
+              New Invoice
+            </Link>
+            <Link to="/manage-invoices" className="flex-1 sm:flex-none text-center px-4 py-2 rounded-lg text-muted-foreground hover:text-card-foreground font-semibold text-sm transition-colors">
+              Manage Invoices
+            </Link>
           </div>
         </header>
 

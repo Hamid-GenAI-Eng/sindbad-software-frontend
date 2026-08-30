@@ -1,10 +1,10 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { n as require_jsx_runtime, r as require_react } from "../_libs/react+tanstack__react-query.mjs";
 import { A as Funnel, B as ChevronDown, R as ChevronRight, S as Minus, V as Check, a as TrendingUp, b as Plus, f as SquarePen, h as Search, i as UserRound, l as Ticket, p as Sparkle, r as Users, s as Trash, t as X, u as TicketCheck, z as ChevronLeft } from "../_libs/lucide-react.mjs";
-import { t as DashboardLayout } from "./DashboardLayout-voSEHVxs.mjs";
+import { t as DashboardLayout } from "./DashboardLayout-Mv5CwIa6.mjs";
 import { t as hero_park_default } from "./hero-park-Chy-GJ9K.mjs";
 import { t as ThermalReceipt } from "./ThermalReceipt-mggOtGW0.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/tickets-DiCGkD76.js
+//#region node_modules/.nitro/vite/services/ssr/assets/tickets-BUQr2gk_.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var toneStyles = {
@@ -319,20 +319,20 @@ function TicketsPage() {
 											children: "All Tickets"
 										})]
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "flex items-center gap-3",
+										className: "flex flex-wrap items-center gap-3 w-full sm:w-auto",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "relative",
+											className: "relative flex-1 sm:flex-none",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 												type: "search",
 												value: searchQuery,
 												onChange: (e) => setSearchQuery(e.target.value),
 												placeholder: "Search ticket ID or name...",
 												"aria-label": "Search tickets",
-												className: "h-10 w-[248px] rounded-full border border-border bg-card pl-9 pr-4 text-sm text-card-foreground placeholder:text-muted-foreground focus:border-primary/40 focus:outline-none"
+												className: "h-10 w-full sm:w-[248px] rounded-full border border-border bg-card pl-9 pr-4 text-sm text-card-foreground placeholder:text-muted-foreground focus:border-primary/40 focus:outline-none"
 											})]
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 											onClick: () => setIsModalOpen(true),
-											className: "flex h-10 items-center gap-2 rounded-full bg-gradient-brand px-4 text-sm font-semibold text-primary-foreground shadow-card hover:opacity-90",
+											className: "flex h-10 shrink-0 items-center gap-2 rounded-full bg-gradient-brand px-4 text-sm font-semibold text-primary-foreground shadow-card hover:opacity-90",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "size-4" }), " New Ticket"]
 										})]
 									})]

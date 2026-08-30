@@ -61,20 +61,11 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-background font-sans text-foreground">
       <div className="flex min-h-screen relative">
-        {/* Mobile Sidebar Overlay */}
-        {sidebarOpen && (
-          <div 
-            className="fixed inset-0 z-40 bg-black/50 lg:hidden"
-            onClick={() => setSidebarOpen(false)}
-          />
-        )}
-
-        {/* Sidebar */}
+        {/* Sidebar (Desktop Only) */}
         <aside 
           className={`
-            fixed inset-y-0 left-0 z-50 shrink-0 flex-col bg-gradient-sidebar transition-all duration-300 ease-in-out lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto lg:flex lg:translate-x-0
-            ${sidebarOpen ? "translate-x-0 flex w-[248px]" : "-translate-x-full hidden lg:flex"}
-            ${desktopCollapsed ? "lg:w-[88px]" : "lg:w-[248px]"}
+            hidden lg:flex fixed inset-y-0 left-0 z-50 shrink-0 flex-col bg-gradient-sidebar transition-all duration-300 ease-in-out sticky top-0 h-screen overflow-y-auto translate-x-0
+            ${desktopCollapsed ? "w-[88px]" : "w-[248px]"}
           `}
         >
           <div className="flex items-center justify-between px-6 pt-6 relative min-h-[50px]">
@@ -87,12 +78,7 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
                 className="w-[168px] transition-all"
               />
             )}
-            <button 
-              className="lg:hidden text-sidebar-foreground absolute right-6" 
-              onClick={() => setSidebarOpen(false)}
-            >
-              <X className="size-6" />
-            </button>
+
             <button 
               onClick={() => setDesktopCollapsed(!desktopCollapsed)}
               className={`hidden lg:flex bg-white/10 hover:bg-white/20 p-1.5 rounded-lg text-sidebar-foreground hover:text-white transition-colors ${desktopCollapsed ? "mx-auto mt-2" : ""}`}
@@ -232,22 +218,62 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
           {/* Mobile Header */}
           <div className="lg:hidden flex items-center justify-between p-4 bg-background border-b border-border shrink-0">
              <div className="flex items-center gap-3">
-                <button
-                  onClick={() => setSidebarOpen(true)}
-                  className="flex size-10 items-center justify-center rounded-xl bg-card shadow-sm text-primary border border-border"
-                >
-                  <Menu className="size-5" />
-                </button>
-                <span className="font-bold text-foreground tracking-tight">Sindbad Daska</span>
+                <img src={logo} alt="Sindbad" className="w-[120px] brightness-0 dark:invert" />
              </div>
-             <img src={avatarAdmin} className="size-9 rounded-full object-cover border border-border" alt="Admin" />
+             
+             {/* Mobile Avatar Dropdown */}
+             <div className="relative group cursor-pointer">
+               <img src={avatarAdmin} className="size-9 rounded-full object-cover border border-border bg-muted" alt="Admin" />
+               <div className="absolute right-0 top-full mt-2 w-48 origin-top-right rounded-2xl bg-card border border-border shadow-2xl transition-all duration-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible scale-95 group-hover:scale-100 z-50">
+                 <div className="flex flex-col p-1.5 gap-0.5">
+                   <div className="px-3 py-2 border-b border-border mb-1">
+                     <p className="text-sm font-bold text-card-foreground">Hamid Saifullah</p>
+                     <p className="text-xs text-muted-foreground">Admin</p>
+                   </div>
+                   <Link to="/settings" className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-semibold text-card-foreground hover:bg-muted transition-colors">
+                     <Settings className="size-4 text-primary" />
+                     Settings
+                   </Link>
+                   <button 
+                     onClick={handleLogout}
+                     className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-semibold text-card-foreground hover:bg-red-500/10 hover:text-red-500 transition-colors text-left"
+                   >
+                     <UserRound className="size-4 text-red-500" />
+                     Logout
+                   </button>
+                 </div>
+               </div>
+             </div>
           </div>
 
-          <div className="relative overflow-hidden sm:rounded-[26px] bg-card sm:shadow-shell flex-1 flex flex-col min-h-0 sm:min-h-[calc(100vh-1.5rem)] overflow-y-auto sm:overflow-hidden">
+          <div className="relative overflow-hidden sm:rounded-[26px] bg-card sm:shadow-shell flex-1 flex flex-col min-h-0 sm:min-h-[calc(100vh-1.5rem)] pb-[70px] sm:pb-0 overflow-y-auto sm:overflow-hidden">
             {children}
           </div>
         </main>
       </div>
+
+      {/* Mobile Bottom Navigation */}
+      <nav className="fixed bottom-0 left-0 right-0 z-50 flex items-center justify-around bg-card border-t border-border shadow-[0_-4px_24px_rgba(0,0,0,0.1)] lg:hidden h-[70px] pb-safe">
+        {navItems.filter(item => item.path !== "/bands").map((item) => {
+          const active = location.pathname === item.path || (item.subItems && item.subItems.some(sub => location.pathname === sub.path));
+          return (
+            <Link
+              key={item.label}
+              to={item.path}
+              className={`flex flex-col items-center justify-center w-full h-full space-y-1 transition-colors ${
+                active ? "text-primary" : "text-muted-foreground hover:text-card-foreground"
+              }`}
+            >
+              <div className={`flex items-center justify-center w-12 h-8 rounded-full transition-colors ${active ? "bg-primary-soft text-primary" : ""}`}>
+                <item.icon className={`size-5 ${active ? "text-primary fill-primary/20" : ""}`} />
+              </div>
+              <span className={`text-[10px] font-semibold ${active ? "text-primary font-bold" : ""}`}>
+                {item.label}
+              </span>
+            </Link>
+          );
+        })}
+      </nav>
     </div>
   );
 }

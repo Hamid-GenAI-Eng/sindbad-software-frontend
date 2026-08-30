@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import { Receipt, Search, Filter, ChevronDown, Calendar as CalendarIcon, Store } from "lucide-react";
 import { useState, useEffect, useMemo } from "react";
@@ -117,6 +117,14 @@ function ManageInvoicesPage() {
                 View past POS transactions organized by date.
               </p>
             </div>
+          </div>
+          <div className="flex items-center bg-card rounded-xl p-1 border border-border shadow-sm w-full sm:w-auto">
+            <Link to="/pos" className="flex-1 sm:flex-none text-center px-4 py-2 rounded-lg text-muted-foreground hover:text-card-foreground font-semibold text-sm transition-colors">
+              New Invoice
+            </Link>
+            <Link to="/manage-invoices" className="flex-1 sm:flex-none text-center px-4 py-2 rounded-lg bg-primary text-primary-foreground font-semibold text-sm shadow-card">
+              Manage Invoices
+            </Link>
           </div>
           
           <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">

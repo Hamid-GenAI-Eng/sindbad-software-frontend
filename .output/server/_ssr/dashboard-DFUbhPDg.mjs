@@ -2,10 +2,10 @@ import { i as __toESM } from "../_runtime.mjs";
 import { t as sindbad_logo_default } from "./sindbad-logo-C0FWGIDK.mjs";
 import { n as require_jsx_runtime, r as require_react } from "../_libs/react+tanstack__react-query.mjs";
 import { A as Funnel, B as ChevronDown, D as Landmark, G as Bell, H as ChartLine, I as CircleCheck, M as FileDown, U as Calendar, W as CalendarDays, a as TrendingUp, j as FileText, l as Ticket, o as TrendingDown, r as Users, t as X, y as Printer } from "../_libs/lucide-react.mjs";
-import { t as DashboardLayout } from "./DashboardLayout-voSEHVxs.mjs";
+import { t as DashboardLayout } from "./DashboardLayout-Mv5CwIa6.mjs";
 import { t as hero_park_default } from "./hero-park-Chy-GJ9K.mjs";
 import { a as YAxis, h as Legend, l as CartesianGrid, m as Tooltip, o as XAxis, p as ResponsiveContainer, s as Area, t as AreaChart } from "../_libs/recharts+[...].mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/dashboard-BYBEbnTp.js
+//#region node_modules/.nitro/vite/services/ssr/assets/dashboard-DFUbhPDg.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var toneStyles = {
@@ -151,7 +151,7 @@ function DashboardPage() {
 					]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "absolute right-6 top-6 flex items-center gap-3",
+					className: "hidden sm:flex absolute right-6 top-6 items-center gap-3",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						className: "flex items-center gap-2 rounded-full bg-card px-4 py-2.5 text-sm font-semibold text-card-foreground shadow-card",
 						children: [
@@ -171,7 +171,7 @@ function DashboardPage() {
 			]
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "grid gap-5 p-5 pt-4 xl:grid-cols-[minmax(0,1fr)_340px]",
+			className: "grid gap-5 p-4 sm:p-5 pt-4 xl:grid-cols-[minmax(0,1fr)_340px]",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "min-w-0 space-y-5",
 				children: [
@@ -645,9 +645,9 @@ function ReportPreviewModal({ onClose }) {
 					children: "Transaction Summary"
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "overflow-hidden rounded-xl border border-slate-200",
+					className: "overflow-x-auto rounded-xl border border-slate-200",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("table", {
-						className: "w-full text-left text-sm",
+						className: "w-full text-left text-sm min-w-[600px]",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("thead", {
 								className: "bg-slate-50 text-slate-500 border-b border-slate-200",

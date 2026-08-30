@@ -1,11 +1,11 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { n as require_jsx_runtime, r as require_react } from "../_libs/react+tanstack__react-query.mjs";
 import { A as Funnel, B as ChevronDown, F as Clock, L as CircleCheckBig, S as Minus, V as Check, _ as RefreshCw, a as TrendingUp, b as Plus, h as Search, l as Ticket, s as Trash, t as X } from "../_libs/lucide-react.mjs";
-import { n as sidebar_bumper_default, t as DashboardLayout } from "./DashboardLayout-voSEHVxs.mjs";
+import { n as sidebar_bumper_default, t as DashboardLayout } from "./DashboardLayout-Mv5CwIa6.mjs";
 import { t as hero_park_default } from "./hero-park-Chy-GJ9K.mjs";
 import { c as Line, d as Pie, f as Cell, i as LineChart, m as Tooltip, n as PieChart, o as XAxis, p as ResponsiveContainer, r as BarChart, u as Bar } from "../_libs/recharts+[...].mjs";
 import { t as ThermalReceipt } from "./ThermalReceipt-mggOtGW0.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/tokens-CkjtIkEM.js
+//#region node_modules/.nitro/vite/services/ssr/assets/tokens-C0VHmvaO.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var toneStyles = {
@@ -413,20 +413,20 @@ function TokensPage() {
 											children: "All Tokens"
 										})]
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "flex items-center gap-3",
+										className: "flex flex-wrap items-center gap-3 w-full sm:w-auto",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "relative",
+											className: "relative flex-1 sm:flex-none",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 												type: "search",
 												value: searchQuery,
 												onChange: (e) => setSearchQuery(e.target.value),
 												placeholder: "Search token ID or customer...",
 												"aria-label": "Search tokens",
-												className: "h-10 w-[260px] rounded-full border border-border bg-card pl-9 pr-4 text-sm text-card-foreground placeholder:text-muted-foreground focus:border-primary/40 focus:outline-none"
+												className: "h-10 w-full sm:w-[260px] rounded-full border border-border bg-card pl-9 pr-4 text-sm text-card-foreground placeholder:text-muted-foreground focus:border-primary/40 focus:outline-none"
 											})]
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 											onClick: () => setIsModalOpen(true),
-											className: "flex h-10 items-center gap-2 rounded-full bg-gradient-brand px-4 text-sm font-semibold text-primary-foreground shadow-card hover:opacity-90",
+											className: "flex h-10 shrink-0 items-center gap-2 rounded-full bg-gradient-brand px-4 text-sm font-semibold text-primary-foreground shadow-card hover:opacity-90",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "size-4" }), " New Token"]
 										})]
 									})]
