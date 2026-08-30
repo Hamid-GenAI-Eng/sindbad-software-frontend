@@ -17,11 +17,11 @@ export interface ReceiptData {
   paymentMethod: string;
 }
 
-export const ThermalReceipt: React.FC<{ data: ReceiptData | null }> = ({ data }) => {
+export const ThermalReceipt: React.FC<{ data: ReceiptData | null, preview?: boolean }> = ({ data, preview = false }) => {
   if (!data) return null;
 
   return (
-    <div id="thermal-receipt" className="font-mono text-black bg-white p-4 text-xs w-[80mm] leading-tight mx-auto">
+    <div id={preview ? "thermal-receipt-preview" : "thermal-receipt"} className={`font-mono text-black bg-white p-4 text-xs leading-tight mx-auto ${preview ? 'w-full max-w-[80mm] border shadow-lg' : 'w-[80mm]'}`}>
       <div className="text-center mb-4 border-b border-black pb-4 border-dashed">
         <h1 className="text-xl font-bold uppercase mb-1">Sindbad Daska</h1>
         <p>Amusement Park & Playland</p>

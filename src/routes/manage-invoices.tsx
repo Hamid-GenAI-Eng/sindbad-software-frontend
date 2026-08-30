@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
-import { Receipt, Search, Filter, ChevronDown, Calendar as CalendarIcon, Store } from "lucide-react";
+import { Receipt, Search, Filter, ChevronDown, Calendar as CalendarIcon, Store, Eye, Printer, Download, X } from "lucide-react";
 import { useState, useEffect, useMemo } from "react";
+import { ThermalReceipt, ReceiptData } from "@/components/ThermalReceipt";
 
 export const Route = createFileRoute("/manage-invoices")({
   head: () => ({
@@ -101,9 +102,61 @@ function ManageInvoicesPage() {
     Bank: "border-info/30 bg-info-soft/70 text-info",
   };
 
+  const [printData, setPrintData] = useState<ReceiptData | null>(null);
+  const [previewData, setPreviewData] = useState<ReceiptData | null>(null);
+
+  const formatReceiptData = (inv: any): ReceiptData => {
+    const dateObj = new Date(inv.timestamp);
+    return {
+      id: inv.id,
+      date: dateObj.toLocaleDateString('en-GB'),
+      time: dateObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      items: (inv.items || []).map((i: any) => ({ name: i.name || "Item", qty: i.qty || 1, price: i.price || 0 })),
+      subTotal: inv.subTotal || 0,
+      discount: inv.discount || 0,
+      grandTotal: inv.grandTotal || 0,
+      paymentMethod: inv.paymentMethod || "Cash"
+    };
+  };
+
+  const handlePrint = (inv: any) => {
+    setPrintData(formatReceiptData(inv));
+    setTimeout(() => window.print(), 300);
+  };
+
   return (
     <DashboardLayout>
-      <div className="flex flex-col gap-6 p-4 md:px-6 h-full min-h-0">
+      <ThermalReceipt data={printData} />
+      
+      {/* Preview Modal */}
+      {previewData && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+          <div className="bg-card w-full max-w-sm rounded-3xl border border-border shadow-2xl overflow-hidden flex flex-col max-h-full">
+            <div className="flex items-center justify-between p-4 border-b border-border bg-muted/30 shrink-0">
+              <h2 className="font-bold text-card-foreground">Invoice Preview</h2>
+              <button onClick={() => setPreviewData(null)} className="p-2 bg-card border border-border rounded-full hover:bg-muted text-muted-foreground transition-colors">
+                <X className="size-4" />
+              </button>
+            </div>
+            <div className="p-6 overflow-y-auto bg-muted/10">
+              <ThermalReceipt data={previewData} preview={true} />
+            </div>
+            <div className="p-4 border-t border-border bg-card shrink-0 flex gap-3">
+              <button 
+                onClick={() => {
+                  setPrintData(previewData);
+                  setTimeout(() => window.print(), 300);
+                }}
+                className="flex-1 flex items-center justify-center gap-2 bg-primary text-primary-foreground font-bold h-12 rounded-xl hover:opacity-90 transition-opacity"
+              >
+                <Printer className="size-4" /> Print Receipt
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <div className="flex flex-col gap-6 p-4 md:px-6 h-full min-h-0 print:hidden">
         <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0">
           <div className="flex items-center gap-4">
             <div className="flex size-12 items-center justify-center rounded-xl bg-gradient-brand shadow-card">
@@ -178,8 +231,8 @@ function ManageInvoicesPage() {
                     <div className="h-px flex-1 bg-border" />
                   </div>
                   
-                  <div className="overflow-hidden rounded-xl border border-border bg-card">
-                    <table className="w-full text-left text-sm">
+                  <div className="overflow-x-auto w-full rounded-xl border border-border bg-card">
+                    <table className="w-full text-left text-sm min-w-[750px]">
                       <thead className="bg-muted/50 border-b border-border">
                         <tr>
                           <th className="px-4 py-3 font-semibold text-muted-foreground">Invoice ID</th>
@@ -187,6 +240,7 @@ function ManageInvoicesPage() {
                           <th className="px-4 py-3 font-semibold text-muted-foreground">Items</th>
                           <th className="px-4 py-3 font-semibold text-muted-foreground">Payment Method</th>
                           <th className="px-4 py-3 font-semibold text-muted-foreground text-right">Grand Total</th>
+                          <th className="px-4 py-3 font-semibold text-muted-foreground text-center">Actions</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-border">
@@ -213,6 +267,24 @@ function ManageInvoicesPage() {
                             </td>
                             <td className="px-4 py-3 text-right font-extrabold text-card-foreground">
                               Rs. {inv.grandTotal.toLocaleString()}
+                            </td>
+                            <td className="px-4 py-3">
+                              <div className="flex items-center justify-center gap-2">
+                                <button 
+                                  onClick={() => setPreviewData(formatReceiptData(inv))}
+                                  className="p-2 rounded-lg bg-primary-soft text-primary hover:bg-primary hover:text-white transition-colors"
+                                  title="View Details"
+                                >
+                                  <Eye className="size-4" />
+                                </button>
+                                <button 
+                                  onClick={() => handlePrint(inv)}
+                                  className="p-2 rounded-lg bg-muted text-card-foreground hover:bg-card-foreground hover:text-card transition-colors border border-border"
+                                  title="Print / Download Receipt"
+                                >
+                                  <Printer className="size-4" />
+                                </button>
+                              </div>
                             </td>
                           </tr>
                         ))}
