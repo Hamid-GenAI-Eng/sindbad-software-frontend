@@ -178,7 +178,7 @@ function SettingsPage() {
 
             <div className="space-y-4 flex-1">
               {products[activeTab].map(product => (
-                <div key={product.id} className="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-2xl border border-border bg-background/50 relative group">
+                <div key={product.id} className="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 rounded-2xl border border-border bg-background/50 relative group">
                   <div className="flex-1 w-full">
                     <label className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider mb-1 block">Name / Title</label>
                     <input 
@@ -188,26 +188,28 @@ function SettingsPage() {
                       className="h-11 w-full rounded-xl border border-border bg-card px-4 text-sm font-bold text-card-foreground focus:border-primary/50 focus:outline-none" 
                     />
                   </div>
-                  <div className="w-full sm:w-[200px]">
-                    <label className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider mb-1 block">Price</label>
-                    <div className="relative">
-                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground font-semibold text-sm">Rs.</span>
-                      <input 
-                        type="number" 
-                        value={product.price} 
-                        onChange={(e) => updateProduct(activeTab, product.id, "price", e.target.value)} 
-                        className="h-11 w-full rounded-xl border border-border bg-card pl-9 pr-4 text-sm font-bold text-card-foreground focus:border-primary/50 focus:outline-none" 
-                      />
+                  <div className="w-full sm:w-[260px] flex items-end gap-3">
+                    <div className="flex-1">
+                      <label className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider mb-1 block">Price</label>
+                      <div className="relative">
+                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground font-semibold text-sm">Rs.</span>
+                        <input 
+                          type="number" 
+                          value={product.price} 
+                          onChange={(e) => updateProduct(activeTab, product.id, "price", e.target.value)} 
+                          className="h-11 w-full rounded-xl border border-border bg-card pl-9 pr-4 text-sm font-bold text-card-foreground focus:border-primary/50 focus:outline-none" 
+                        />
+                      </div>
                     </div>
-                  </div>
-                  <div className="w-full sm:w-auto pt-5">
-                    <button 
-                      onClick={() => removeProduct(activeTab, product.id)}
-                      className="flex h-11 w-11 items-center justify-center rounded-xl border border-red-500/20 bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white transition-colors"
-                      title="Remove"
-                    >
-                      <Trash2 className="size-4" />
-                    </button>
+                    <div className="shrink-0 sm:pb-0">
+                      <button 
+                        onClick={() => removeProduct(activeTab, product.id)}
+                        className="flex h-11 w-11 items-center justify-center rounded-xl border border-red-500/20 bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white transition-colors"
+                        title="Remove"
+                      >
+                        <Trash2 className="size-4" />
+                      </button>
+                    </div>
                   </div>
                 </div>
               ))}

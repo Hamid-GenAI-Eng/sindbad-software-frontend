@@ -206,7 +206,7 @@ function DashboardPage() {
           </p>
         </div>
 
-        <div className="absolute right-6 top-6 flex items-center gap-3">
+        <div className="hidden sm:flex absolute right-6 top-6 items-center gap-3">
           <button className="flex items-center gap-2 rounded-full bg-card px-4 py-2.5 text-sm font-semibold text-card-foreground shadow-card">
             <CalendarDays className="size-4 text-primary" />
             17 Aug, 2026
@@ -225,7 +225,7 @@ function DashboardPage() {
       </header>
 
       {/* Body */}
-      <div className="grid gap-5 p-5 pt-4 xl:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="grid gap-5 p-4 sm:p-5 pt-4 xl:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0 space-y-5">
           {/* Stats */}
           <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -597,8 +597,8 @@ function ReportPreviewModal({ onClose }: { onClose: () => void }) {
         </div>
 
         <h3 className="text-base font-bold text-slate-900 mb-4">Transaction Summary</h3>
-        <div className="overflow-hidden rounded-xl border border-slate-200">
-          <table className="w-full text-left text-sm">
+        <div className="overflow-x-auto rounded-xl border border-slate-200">
+          <table className="w-full text-left text-sm min-w-[600px]">
             <thead className="bg-slate-50 text-slate-500 border-b border-slate-200">
               <tr>
                 <th className="px-4 py-3 font-semibold">Category</th>

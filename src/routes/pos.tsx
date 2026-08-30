@@ -178,7 +178,7 @@ function PosPage() {
   return (
     <DashboardLayout>
       <ThermalReceipt data={printData} />
-      <div className="flex h-[calc(100vh-2rem)] flex-col gap-6 px-4 py-4 md:px-6 print:hidden">
+      <div className="flex flex-col gap-6 p-4 md:px-6 h-full print:hidden min-h-0">
         <header className="flex items-center gap-4 shrink-0">
           <div className="flex size-12 items-center justify-center rounded-xl bg-gradient-brand shadow-card">
             <Store className="size-6 text-white" />
@@ -207,7 +207,7 @@ function PosPage() {
                 <h3 className="text-sm font-semibold text-muted-foreground mb-3 flex items-center gap-2">
                   <Ticket className="size-4" /> Tickets
                 </h3>
-                <div className="grid grid-cols-2 xl:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
                   {products.filter(p => p.category === "Ticket").map(product => (
                     <button
                       key={product.id}
@@ -261,8 +261,7 @@ function PosPage() {
             </div>
           </div>
 
-          {/* Right Panel: Invoice Cart */}
-          <div className="w-full lg:w-[400px] xl:w-[480px] flex flex-col min-h-0 bg-card rounded-2xl border border-border shadow-2xl overflow-hidden shrink-0">
+          <div className="w-full lg:w-[400px] xl:w-[460px] flex flex-col min-h-[500px] lg:min-h-0 bg-card rounded-2xl border border-border shadow-card overflow-hidden shrink-0">
             <div className="p-5 border-b border-border bg-muted/30">
               <h2 className="text-lg font-bold text-card-foreground flex justify-between items-center">
                 Current Invoice

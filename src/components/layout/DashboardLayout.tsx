@@ -228,15 +228,22 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
         </aside>
 
         {/* Main shell */}
-        <main className="min-w-0 flex-1 p-3 lg:py-4 lg:pl-1 lg:pr-4">
-          <div className="relative overflow-hidden rounded-[26px] bg-card shadow-shell min-h-[calc(100vh-2rem)] flex flex-col">
-            {/* Hamburger Button (only visible on mobile/tablet) */}
-            <button
-              onClick={() => setSidebarOpen(true)}
-              className="absolute left-4 top-4 z-20 flex size-10 items-center justify-center rounded-xl bg-card shadow-card lg:hidden text-primary border border-border"
-            >
-              <Menu className="size-5" />
-            </button>
+        <main className="min-w-0 flex-1 p-0 sm:p-3 lg:py-4 lg:pl-1 lg:pr-4 flex flex-col h-screen">
+          {/* Mobile Header */}
+          <div className="lg:hidden flex items-center justify-between p-4 bg-background border-b border-border shrink-0">
+             <div className="flex items-center gap-3">
+                <button
+                  onClick={() => setSidebarOpen(true)}
+                  className="flex size-10 items-center justify-center rounded-xl bg-card shadow-sm text-primary border border-border"
+                >
+                  <Menu className="size-5" />
+                </button>
+                <span className="font-bold text-foreground tracking-tight">Sindbad Daska</span>
+             </div>
+             <img src={avatarAdmin} className="size-9 rounded-full object-cover border border-border" alt="Admin" />
+          </div>
+
+          <div className="relative overflow-hidden sm:rounded-[26px] bg-card sm:shadow-shell flex-1 flex flex-col min-h-0 sm:min-h-[calc(100vh-1.5rem)] overflow-y-auto sm:overflow-hidden">
             {children}
           </div>
         </main>

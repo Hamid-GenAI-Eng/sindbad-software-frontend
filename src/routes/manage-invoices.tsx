@@ -103,8 +103,8 @@ function ManageInvoicesPage() {
 
   return (
     <DashboardLayout>
-      <div className="flex h-[calc(100vh-2rem)] flex-col gap-6 px-4 py-4 md:px-6">
-        <header className="flex items-center justify-between shrink-0">
+      <div className="flex flex-col gap-6 p-4 md:px-6 h-full min-h-0">
+        <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0">
           <div className="flex items-center gap-4">
             <div className="flex size-12 items-center justify-center rounded-xl bg-gradient-brand shadow-card">
               <Receipt className="size-6 text-white" />
@@ -119,15 +119,15 @@ function ManageInvoicesPage() {
             </div>
           </div>
           
-          <div className="flex items-center gap-3">
-            <div className="relative">
+          <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+            <div className="relative flex-1 sm:flex-none">
               <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
                 placeholder="Search Invoice ID..."
-                className="h-10 w-[240px] rounded-xl border border-border bg-card pl-9 pr-4 text-sm text-card-foreground placeholder:text-muted-foreground focus:border-primary/40 focus:outline-none"
+                className="h-10 w-full sm:w-[240px] rounded-xl border border-border bg-card pl-9 pr-4 text-sm text-card-foreground placeholder:text-muted-foreground focus:border-primary/40 focus:outline-none"
               />
             </div>
             <div className="relative group">
@@ -151,7 +151,7 @@ function ManageInvoicesPage() {
           </div>
         </header>
 
-        <div className="flex-1 overflow-y-auto min-h-0 bg-card rounded-2xl border border-border shadow-card p-5">
+        <div className="flex-1 overflow-y-auto min-h-0 bg-card rounded-2xl border border-border shadow-card p-4 sm:p-5">
           {Object.keys(groupedInvoices).length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-muted-foreground space-y-4">
               <Store className="size-16 opacity-20" />

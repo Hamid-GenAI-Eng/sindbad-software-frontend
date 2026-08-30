@@ -477,9 +477,8 @@ function TokensPage() {
                 All Tokens
               </h2>
             </div>
-            
-            <div className="flex items-center gap-3">
-              <div className="relative">
+            <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+              <div className="relative flex-1 sm:flex-none">
                 <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
                 <input
                   type="search"
@@ -487,10 +486,10 @@ function TokensPage() {
                   onChange={e => setSearchQuery(e.target.value)}
                   placeholder="Search token ID or customer..."
                   aria-label="Search tokens"
-                  className="h-10 w-[260px] rounded-full border border-border bg-card pl-9 pr-4 text-sm text-card-foreground placeholder:text-muted-foreground focus:border-primary/40 focus:outline-none"
+                  className="h-10 w-full sm:w-[260px] rounded-full border border-border bg-card pl-9 pr-4 text-sm text-card-foreground placeholder:text-muted-foreground focus:border-primary/40 focus:outline-none"
                 />
               </div>
-              <button onClick={() => setIsModalOpen(true)} className="flex h-10 items-center gap-2 rounded-full bg-gradient-brand px-4 text-sm font-semibold text-primary-foreground shadow-card hover:opacity-90">
+              <button onClick={() => setIsModalOpen(true)} className="flex h-10 shrink-0 items-center gap-2 rounded-full bg-gradient-brand px-4 text-sm font-semibold text-primary-foreground shadow-card hover:opacity-90">
                 <Plus className="size-4" /> New Token
               </button>
             </div>
